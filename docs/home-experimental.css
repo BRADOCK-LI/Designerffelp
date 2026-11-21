@@ -1073,3 +1073,66 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .hero-actions .btn, .big-cta, .pathway-card { translate: none !important; }
 }
+
+/* Text layout after removing the image assets. */
+.work-card {
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--exp-line);
+  background: #050505;
+}
+.work-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--exp-line);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.project-index { color: #777; }
+.project-category { color: #aaa; }
+.project-action { margin-left: auto; color: #c8c8c8; }
+.work-card .work-meta { padding: 24px 0; }
+.work-card .case-summary { padding-bottom: 0; }
+.manifesto {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+.manifesto-copy { max-width: 980px; }
+@media (max-width: 640px) {
+  .work-heading { gap: 10px 12px; }
+  .project-action { margin-left: 0; }
+  .manifesto { padding-top: 64px; padding-bottom: 64px; }
+}
+
+/* The supplied artwork fills the opening section. */
+.hero {
+  background-color: #000;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.62) 38%, rgba(0,0,0,.18) 76%),
+    linear-gradient(0deg, #000, rgba(0,0,0,.06) 30%, rgba(0,0,0,.06) 70%, rgba(0,0,0,.32)),
+    url("./assets/wallpaperb2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero::before, .hero::after { content: none; }
+.hero-grid-overlay, .hero-orbit { display: none; }
+.hero h1 span {
+  color: #dededb;
+  background-image: linear-gradient(100deg, #f4f4f1, #c9c9c7);
+}
+.hero-copy { color: #d0d0cd; }
+.hero .eyebrow, .hero-note, .hero-footer { color: #b5b5b2; }
+@media (max-width: 640px) {
+  .hero {
+    background-image:
+      linear-gradient(0deg, #000, rgba(0,0,0,.64) 24%, rgba(0,0,0,.58) 76%, rgba(0,0,0,.7)),
+      url("./assets/wallpaperb2.png");
+  }
+}
