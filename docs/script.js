@@ -1,6 +1,7 @@
 const header=document.querySelector('[data-header]');
 const menuBtn=document.querySelector('[data-menu-button]');
 const menu=document.querySelector('[data-menu]');
+const mobileMenu=window.matchMedia('(max-width: 980px)');
 
 function updateHeader(){
   header?.classList.toggle('scrolled',window.scrollY>20);
@@ -8,34 +9,35 @@ function updateHeader(){
 updateHeader();
 window.addEventListener('scroll',updateHeader,{passive:true});
 
-menuBtn?.addEventListener('click',()=>{
-  if (!menu) return;
-  const open=menu.classList.toggle('open');
+function setMenuOpen(requestedOpen){
+  if (!menu || !menuBtn) return;
+  const open=requestedOpen && mobileMenu.matches;
+  menu.classList.toggle('open',open);
   document.body.classList.toggle('menu-open',open);
   menuBtn.setAttribute('aria-expanded',String(open));
   menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
-  menuBtn.textContent=open?'CLOSE':'MENU';
+  menuBtn.textContent=open?'FECHAR':'MENU';
+}
+
+menuBtn?.addEventListener('click',()=>{
+  setMenuOpen(!menu?.classList.contains('open'));
 });
 
 // Escape closes the mobile navigation and returns focus to its trigger.
 document.addEventListener('keydown',(event)=>{
   if(event.key!=='Escape' || !menu?.classList.contains('open')) return;
-  menu.classList.remove('open');
-  document.body.classList.remove('menu-open');
-  menuBtn?.setAttribute('aria-expanded','false');
-  menuBtn?.setAttribute('aria-label','Abrir menu');
-  if(menuBtn) menuBtn.textContent='MENU';
+  setMenuOpen(false);
   menuBtn?.focus();
 });
 
 document.querySelectorAll('[data-menu] a').forEach(link=>{
   link.addEventListener('click',()=>{
-    menu?.classList.remove('open');
-    document.body.classList.remove('menu-open');
-    menuBtn?.setAttribute('aria-expanded','false');
-    if(menuBtn) menuBtn.textContent='MENU';
+    setMenuOpen(false);
   });
 });
+
+// Clear the mobile overlay and scroll lock when crossing the CSS breakpoint.
+mobileMenu.addEventListener('change',()=>setMenuOpen(false));
 
 const year=document.getElementById('year');
 if(year) year.textContent=new Date().getFullYear();
@@ -235,3 +237,4 @@ if (finePointer && !motionReduced) {
     }, { passive: true });
   });
 }
+
