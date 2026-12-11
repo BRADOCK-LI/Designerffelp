@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=20261111-6" />
   <link rel="stylesheet" href="./home-experimental.css?v=20261120-2" />
+  <link rel="stylesheet" href="./hero-motion.css?v=20261211-1" />
 </head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
@@ -35,7 +36,7 @@
   </header>
 
   <main id="top">
-    <section class="hero section-shell">
+    <section class="hero hero--motion section-shell">
       <div class="hero-grid-overlay" aria-hidden="true"></div>
       <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
       <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
@@ -49,6 +50,26 @@
         </div>
         <p class="hero-note">Para negócios que estão começando ou prontos para dar o próximo passo.</p>
       </div>
+
+      <figure class="hero-motion" data-hero-motion>
+        <video id="brand-motion" class="hero-motion-video" width="2000" height="2000"
+          controls loop muted playsinline preload="metadata"
+          poster="./assets/elemento-projeto001-poster.webp"
+          aria-label="Animação dos símbolos da Felpdesigner" data-hero-video>
+          <source src="./assets/elemento-projeto001.mp4" type="video/mp4" />
+          Seu navegador não consegue reproduzir este vídeo.
+          <a href="./assets/elemento-projeto001.mp4">Abrir o vídeo original</a>.
+        </video>
+        <figcaption class="hero-motion-caption">
+          <span>Identidade em movimento.</span>
+          <button class="hero-motion-sound" type="button" aria-controls="brand-motion"
+            aria-pressed="false" data-video-sound hidden>Ativar som</button>
+        </figcaption>
+        <p class="hero-motion-error" role="status" data-video-error hidden>
+          Não foi possível carregar o vídeo.
+          <a href="./assets/elemento-projeto001.mp4">Abrir o arquivo original</a>.
+        </p>
+      </figure>
 
       <div class="hero-coordinate hero-coordinate-top" aria-hidden="true">
         <span>FD—001</span>
@@ -298,6 +319,7 @@
   </footer>
 
   <script src="./script.js?v=20261122-1"></script>
+  <script src="./hero-motion.js?v=20261211-1" defer></script>
 </body>
 </html>
 
