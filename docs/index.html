@@ -216,19 +216,106 @@
           </span>
         </a>
       </figure>
-      <figure id="hipnose" style="max-width: min(880px, 86vh); margin: clamp(56px,8vw,108px) auto; scroll-margin-top:100px">
+      <figure id="hipnose" style="max-width:min(1440px,160vh);margin:clamp(48px,6vw,96px) auto;scroll-margin-top:100px">
         <figcaption style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap">
-          <a class="project-category" href="./assets/post-6.webp" target="_blank" rel="noopener">Post 06 / Hipnose ↗</a>
-          <button hidden type="button" style="background:#111;color:white;border:1px solid #777;border-radius:30px;padding:12px 18px;cursor:pointer">Pausar efeito</button>
+          <span class="kicker" style="margin:0">Hipnose</span>
+          <button hidden type="button" style="background:#111;color:white;border:1px solid #777;border-radius:30px;padding:12px 18px;cursor:pointer">Pausar efeitos</button>
         </figcaption>
-        <div style="position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1">
-          <img src="./assets/post-6.webp" width="2000" height="2000" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" alt="Mosaico de padrões florais e ondas em preto e branco formando uma ilusão de profundidade.">
+        <div class="optical-pair" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1.2vw,20px)">
+          <div style="position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1">
+            <img src="./assets/post-6.webp" width="2000" height="2000" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" alt="Anéis concêntricos com padrões de flores e ondas.">
+          </div>
+          <div style="position:relative;overflow:hidden;aspect-ratio:1">
+            <img src="./assets/post-white-1.webp" width="2000" height="2000" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" alt="Padrões em preto e branco formando um redemoinho.">
+            <canvas hidden aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+          </div>
+          <a class="project-category" style="font-size:clamp(10px,1vw,13px)" href="./assets/post-6.webp" target="_blank" rel="noopener">01 / Anéis ↗</a>
+          <a class="project-category" style="font-size:clamp(10px,1vw,13px)" href="./assets/post-white-1.webp" target="_blank" rel="noopener">02 / Redemoinho ↗</a>
         </div>
       </figure>
       <script>
       (() => {
         const root = document.getElementById('hipnose');
-        const stage = root.querySelector('div'), img = stage.querySelector('img');
+        const pair = root.querySelector('.optical-pair');
+        const [img, white] = pair.querySelectorAll('img');
+        const stage = img.parentElement, canvas = pair.querySelector('canvas');
+        let render;
+        function vortex() {
+          const gl = canvas.getContext('webgl',{alpha:false,antialias:false});
+          if (!gl) return software();
+          const program = gl.createProgram();
+          function shader(type, code) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s,code);
+            gl.compileShader(s);
+            gl.attachShader(program,s);
+          }
+          shader(gl.VERTEX_SHADER,'attribute vec2 pos; varying vec2 uv; void main(){ uv=pos*vec2(.5,-.5)+.5; gl_Position=vec4(pos,0.,1.); }');
+          shader(gl.FRAGMENT_SHADER,`
+            precision highp float;
+            varying vec2 uv;
+            uniform sampler2D art;
+            uniform vec3 flow;
+            void main(){
+              vec2 p=uv-.5;
+              float w=1.-smoothstep(.0,.5,length(p));
+              p-=flow.xy*w;
+              float a=flow.z*(1.-smoothstep(.0,.5,length(p)));
+              float c=cos(a),s=sin(a);
+              gl_FragColor=texture2D(art,mat2(c,s,-s,c)*p+.5);
+            }`);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return software();
+          gl.useProgram(program);
+          gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+          gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+          const pos=gl.getAttribLocation(program,'pos');
+          gl.enableVertexAttribArray(pos);
+          gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+          gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,white);
+          for (const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+          const flow=gl.getUniformLocation(program,'flow');
+          return (dx,dy,a,width)=>{
+            const size=Math.min(1440,Math.ceil(width*devicePixelRatio));
+            if (canvas.width!==size || canvas.height!==size) {
+              canvas.width=canvas.height=size;
+              gl.viewport(0,0,size,size);
+            }
+            gl.uniform3f(flow,dx,dy,a);
+            gl.drawArrays(gl.TRIANGLES,0,3);
+          };
+        }
+        // Lower-resolution radial sampling on devices without WebGL.
+        function software(){
+          const copy=document.createElement('canvas');
+          copy.width=copy.height=480;
+          const ctx=copy.getContext('2d');
+          ctx.drawImage(white,0,0,480,480);
+          const src=new Uint32Array(ctx.getImageData(0,0,480,480).data.buffer);
+          canvas.replaceWith(copy);
+          copy.style.cssText=canvas.style.cssText;
+          copy.setAttribute('aria-hidden','true');
+          const pixels=ctx.createImageData(480,480), out=new Uint32Array(pixels.data.buffer);
+          const weights=Float32Array.from({length:481},(_,i)=>{const r=i/480;return 1-r*r*(3-2*r)});
+          let prev=-1;
+          return (dx,dy,a)=>{
+            copy.hidden=false;
+            if(time-prev<.04)return;
+            prev=time;
+            const cos=weights.map(w=>Math.cos(a*w)), sin=weights.map(w=>Math.sin(a*w));
+            for(let i=0;i<src.length;i++){
+              let u=i%480-240,v=(i/480|0)-240;
+              const r=Math.sqrt(u*u+v*v)*2|0;
+              if(r>=480){out[i]=src[i];continue}
+              u-=dx*480*weights[r];v-=dy*480*weights[r];
+              const k=Math.min(480,Math.sqrt(u*u+v*v)*2|0);
+              out[i]=src[(240+u*cos[k]-v*sin[k]|0)+480*(240+u*sin[k]+v*cos[k]|0)];
+            }
+            ctx.putImageData(pixels,0,0);
+          };
+        }
         const button = root.querySelector('button');
         const reduce = matchMedia('(prefers-reduced-motion: reduce)');
         let enabled = !reduce.matches, visible = false, ready = false;
@@ -250,17 +337,20 @@
             const offset = 6*depth;
             ring.style.transform = 'translate('+x*offset+'%, '+y*offset+'%) rotate('+angle+'deg) scale('+pulse+')';
           });
+          render(x*.045,y*.045,4.8+1.15*Math.sin(time*.85-4)+scroll*.4,rect.width);
           frame = requestAnimationFrame(draw);
         }
         function sync() {
           cancelAnimationFrame(frame);
           last = 0;
-          button.textContent = enabled ? 'Pausar efeito' : 'Ativar efeito';
+          button.textContent = enabled ? 'Pausar efeitos' : 'Ativar efeitos';
+          pair.querySelector('canvas').hidden = !enabled || !ready;
           rings.forEach(r => r.hidden = !enabled);
           if (ready && enabled && visible && !document.hidden) frame = requestAnimationFrame(draw);
         }
         function init() {
-          if (ready || !img.naturalWidth) return;
+          if (ready || !img.naturalWidth || !white.naturalWidth) return;
+          render = vortex();
           for (const size of [91,72,55,40,27,16]) {
             const ring = document.createElement('div');
             ring.setAttribute('aria-hidden','true');
@@ -272,20 +362,22 @@
           button.hidden = false;
           sync();
         }
-        stage.addEventListener('pointermove', e => {
-          const r = stage.getBoundingClientRect();
+        pair.addEventListener('pointermove', e => {
+          const r = e.target.closest('.optical-pair > div')?.getBoundingClientRect();
+          if(!r)return;
           px = 2*(e.clientX-r.left)/r.width-1;
           py = 2*(e.clientY-r.top)/r.height-1;
         });
         const reset = () => { px = py = 0; };
-        stage.addEventListener('pointerleave',reset);
-        stage.addEventListener('pointercancel',reset);
+        pair.addEventListener('pointerleave',reset);
+        pair.addEventListener('pointercancel',reset);
         button.onclick = () => { enabled = !enabled; sync(); };
         reduce.addEventListener('change', () => { enabled = !reduce.matches; sync(); });
         document.addEventListener('visibilitychange',sync);
         new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
         img.addEventListener('load',init,{once:true});
-        if (img.complete) init();
+        white.addEventListener('load',init,{once:true});
+        init();
       })();
       </script>
     </section>
