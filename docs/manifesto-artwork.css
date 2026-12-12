@@ -1,0 +1,40 @@
+/* Show the supplied artwork in full, alongside the studio's manifesto. */
+.manifesto--artwork {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  min-height: 0;
+}
+
+.manifesto--artwork .manifesto-copy {
+  min-width: 0;
+  max-width: none;
+}
+
+.manifesto-artwork {
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+  margin: 0;
+  justify-self: end;
+}
+
+.manifesto-artwork a { display: block; }
+
+.manifesto-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .manifesto--artwork {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .manifesto-artwork { justify-self: center; }
+}
