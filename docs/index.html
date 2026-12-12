@@ -216,6 +216,78 @@
           </span>
         </a>
       </figure>
+      <figure id="hipnose" style="max-width: min(880px, 86vh); margin: clamp(56px,8vw,108px) auto; scroll-margin-top:100px">
+        <figcaption style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+          <a class="project-category" href="./assets/post-6.webp" target="_blank" rel="noopener">Post 06 / Hipnose ↗</a>
+          <button hidden type="button" style="background:#111;color:white;border:1px solid #777;border-radius:30px;padding:12px 18px;cursor:pointer">Pausar efeito</button>
+        </figcaption>
+        <div style="position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1">
+          <img src="./assets/post-6.webp" width="2000" height="2000" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" alt="Mosaico de padrões florais e ondas em preto e branco formando uma ilusão de profundidade.">
+        </div>
+      </figure>
+      <script>
+      (() => {
+        const root = document.getElementById('hipnose');
+        const stage = root.querySelector('div'), img = stage.querySelector('img');
+        const button = root.querySelector('button');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        let enabled = !reduce.matches, visible = false, ready = false;
+        let frame = 0, last = 0, time = 0, x = 0, y = 0, px = 0, py = 0;
+        const rings = [];
+        function draw(now) {
+          const dt = last ? Math.min(50, now-last) : 16;
+          last = now;
+          time += dt / 1000;
+          const rect = stage.getBoundingClientRect();
+          const scroll = (innerHeight - rect.top*2 - rect.height)/(innerHeight + rect.height);
+          const ease = 1 - Math.exp(-dt/190);
+          x += (px - x)*ease;
+          y += (py + scroll - y)*ease;
+          rings.forEach((ring,i) => {
+            const depth = (i+1)/rings.length;
+            const angle = (i%2 ? -1 : 1)*(time*(1.6+depth*3)+i*13+scroll*7);
+            const pulse = 1 + .035*Math.sin(time*.85-i*.8);
+            const offset = 6*depth;
+            ring.style.transform = 'translate('+x*offset+'%, '+y*offset+'%) rotate('+angle+'deg) scale('+pulse+')';
+          });
+          frame = requestAnimationFrame(draw);
+        }
+        function sync() {
+          cancelAnimationFrame(frame);
+          last = 0;
+          button.textContent = enabled ? 'Pausar efeito' : 'Ativar efeito';
+          rings.forEach(r => r.hidden = !enabled);
+          if (ready && enabled && visible && !document.hidden) frame = requestAnimationFrame(draw);
+        }
+        function init() {
+          if (ready || !img.naturalWidth) return;
+          for (const size of [91,72,55,40,27,16]) {
+            const ring = document.createElement('div');
+            ring.setAttribute('aria-hidden','true');
+            ring.style.cssText = 'position:absolute;pointer-events:none;border-radius:50%;inset:'+((100-size)/2)+'%;background:center/cover url("./assets/post-6.webp");box-shadow:0 0 0 1px #fff8,0 5px 24px #0009';
+            stage.append(ring);
+            rings.push(ring);
+          }
+          ready = true;
+          button.hidden = false;
+          sync();
+        }
+        stage.addEventListener('pointermove', e => {
+          const r = stage.getBoundingClientRect();
+          px = 2*(e.clientX-r.left)/r.width-1;
+          py = 2*(e.clientY-r.top)/r.height-1;
+        });
+        const reset = () => { px = py = 0; };
+        stage.addEventListener('pointerleave',reset);
+        stage.addEventListener('pointercancel',reset);
+        button.onclick = () => { enabled = !enabled; sync(); };
+        reduce.addEventListener('change', () => { enabled = !reduce.matches; sync(); });
+        document.addEventListener('visibilitychange',sync);
+        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
+        img.addEventListener('load',init,{once:true});
+        if (img.complete) init();
+      })();
+      </script>
     </section>
 
     <section id="manifesto" class="manifesto manifesto--artwork section-shell">
