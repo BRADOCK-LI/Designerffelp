@@ -66,6 +66,27 @@
     #wallpapers button:focus-visible {outline:2px solid white;outline-offset:-3px}
     #wallpapers .wall-track,#wallpapers .wall-set {display:flex;width:max-content;flex:none}
     #wallpapers img {display:block;flex:none;width:clamp(145px,18vw,300px);height:auto;aspect-ratio:918/2048;pointer-events:none}
+    #wallpapers .wall-set {
+      --film-edge:clamp(20px,2.2vw,34px);
+      --film-gap:clamp(6px,.65vw,11px);
+      position:relative;
+      align-items:center;
+      gap:var(--film-gap);
+      padding:var(--film-edge) calc(var(--film-gap) / 2);
+      background:#101010;
+      box-shadow:inset 0 1px #393939,inset 0 -1px #393939;
+    }
+    /* Eight perforations per frame, including its share of the gutter. */
+    #wallpapers .wall-set::before,#wallpapers .wall-set::after {
+      content:"";
+      position:absolute;
+      inset-inline:0;
+      height:var(--film-edge);
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34' preserveAspectRatio='none'%3E%3Crect x='10' y='8' width='20' height='18' rx='3' fill='%23d8d8d4'/%3E%3C/svg%3E") repeat-x left center / calc(100% / 144) 100%;
+    }
+    #wallpapers .wall-set::before {top:0}
+    #wallpapers .wall-set::after {bottom:0}
+    #wallpapers .wall-set img {flex:none;border-radius:3px;outline:1px solid #ffffff1a;outline-offset:-1px}
     #wallpapers .wall-track {animation:wall-slide 9s linear infinite paused}
     #wallpapers[data-visible] button[aria-pressed="true"] .wall-track {animation-play-state:running}
     @keyframes wall-slide {to {transform:translate3d(-50%,0,0)}}
