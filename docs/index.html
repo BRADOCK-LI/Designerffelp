@@ -16,8 +16,40 @@
   <link rel="stylesheet" href="./home-experimental.css?v=20261120-2" />
   <link rel="stylesheet" href="./hero-motion.css?v=20261211-1" />
   <link rel="stylesheet" href="./manifesto-artwork.css?v=20261212-1" />
+  <style id="felp-intro">
+    /* Decorative first paint only. Never gate content on media loading. */
+    @media (prefers-reduced-motion: no-preference) {
+      .felp-intro {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 2px;
+        pointer-events: none;
+        z-index: 1001;
+        opacity: 0;
+        transform-origin: left;
+        background: linear-gradient(90deg, #ffffff38, #ddd 84%, #fff);
+        box-shadow: 0 0 10px #ffffff75;
+        animation: felp-trace 780ms cubic-bezier(.22,.7,.28,1) both;
+      }
+      .site-header .brand-lockup > span {
+        display: inline-block;
+        animation: felp-signature 520ms cubic-bezier(.2,.75,.2,1) both;
+      }
+      @keyframes felp-trace {
+        0% { transform: scaleX(0); opacity: 1; }
+        72% { transform: scaleX(1); opacity: 1; }
+        100% { transform: scaleX(1); opacity: 0; }
+      }
+      @keyframes felp-signature {
+        from { translate: 0 -5px; opacity: .55; }
+        55% { text-shadow: 0 0 12px #ffffff70; }
+        to { translate: none; opacity: 1; text-shadow: none; }
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="felp-intro" aria-hidden="true"></div>
   <div class="page-noise" aria-hidden="true"></div>
 
   <header class="site-header" data-header>
