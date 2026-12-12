@@ -96,6 +96,42 @@
       #wallpapers .wall-set[aria-hidden] {display:none}
     }
   </style>
+  <style>
+    #direcao {scroll-margin-top:100px;margin:0 auto clamp(70px,10vw,158px);max-width:1240px}
+    #direcao .fd-label {font:500 12px/1.5 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ccc}
+    #direcao .fd-note {color:#bcbcbc;font:400 clamp(14px,1.25vw,17px)/1.6 Inter,sans-serif;margin:8px 0 24px}
+    .fd-pairs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,54px) clamp(12px,2vw,28px)}
+    .fd-pairs figure,.fd-story figure {margin:0;min-width:0}
+    .fd-compare {position:relative;aspect-ratio:1;overflow:hidden;background:#111;isolation:isolate}
+    .fd-compare img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+    .fd-compare img+img {clip-path:inset(0 0 0 var(--split))}
+    .fd-compare input {position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0;z-index:2;touch-action:pan-y}
+    .fd-compare:focus-within {outline:2px solid white;outline-offset:4px}
+    .fd-compare::after {content:"";position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #0008}
+    .fd-compare b {position:absolute;left:clamp(23px,var(--split),calc(100% - 23px));top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#101010eb;color:white;border:1px solid #fffa;font:22px Arial;z-index:1;box-shadow:0 2px 16px #0004}
+    .fd-pairs figcaption,.fd-story-head,.fd-invite {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .fd-pairs figcaption {padding-top:14px}
+    .fd-pairs strong {font:500 clamp(18px,2vw,26px) 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+    #direcao .fd-links {display:flex;gap:16px;font-size:13px;color:#ccc}
+    #direcao .fd-links a {padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+    .fd-story-head {margin:clamp(52px,7vw,96px) 0 22px}
+    #direcao h3 {margin:8px 0 0;font:500 clamp(28px,4vw,60px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.055em;color:#fff}
+    .fd-arrows {display:flex;gap:10px;align-items:center}
+    .fd-arrows button {width:46px;height:46px;border-radius:50%;border:1px solid #666;font:22px Arial;background:transparent;color:white;cursor:pointer}
+    .fd-arrows button:hover {color:black;background:white}
+    .fd-arrows button:disabled {opacity:.35;cursor:default}
+    .fd-story {--side:min(72vw,65svh,760px);display:flex;gap:clamp(12px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-inline:calc((100% - var(--side))/2)}
+    .fd-story figure {flex:0 0 var(--side);scroll-snap-align:center}
+    .fd-story a,.fd-story img {display:block;width:100%;height:auto}
+    .fd-story a:focus-visible {outline:2px solid white;outline-offset:-4px}
+    .fd-story img {transition:opacity .4s,transform .55s cubic-bezier(.2,.75,.2,1)}
+    .fd-story[data-ready] figure:not(.current) img {opacity:.48;transform:scale(.92)}
+    .fd-invite {margin-top:32px;padding-block:28px;border-block:1px solid #333}
+    .fd-invite p {font:500 clamp(22px,3vw,40px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+    #direcao .fd-invite a {padding:17px 23px;background:#f5f5f2;color:#080808;border-radius:50px;font:500 15px Inter,sans-serif}
+    @media(max-width:700px){.fd-pairs{grid-template-columns:1fr}.fd-story{--side:78vw}.fd-invite a{text-align:center;width:100%}}
+    @media(prefers-reduced-motion:reduce){.fd-story img{transition:none!important;transform:none!important}}
+  </style>
 </head>
 <body>
   <div class="felp-intro" aria-hidden="true"></div>
@@ -185,6 +221,119 @@
         </div>
         <p>Conheça projetos de identidade, direção de arte e comunicação visual. Cada trabalho parte de uma ideia e ganha forma em um sistema visual consistente.</p>
       </div>
+
+      <div id="direcao">
+        <p class="fd-label">Direção de arte / Estudos conceituais</p>
+        <h3>Um produto, duas leituras.</h3>
+        <p class="fd-note">Arraste a linha para descobrir como a cor, a luz e o símbolo mudam a percepção de cada produto.</p>
+        <div class="fd-pairs">
+          <figure>
+            <div class="fd-compare" style="--split:64%">
+              <img src="./assets/direcao/air.webp" width="1080" height="1080" alt="Tênis preto e azul sobre uma superfície espelhada" loading="lazy" decoding="async">
+              <img src="./assets/direcao/air-felp.webp" width="1080" height="1080" alt="Tênis branco com o símbolo Felpdesigner" loading="lazy" decoding="async">
+              <b aria-hidden="true">↔</b>
+              <input type="range" min="0" max="100" value="64" aria-label="Comparar versões de Nike Air Max Fire">
+            </div>
+            <figcaption><strong>Nike Air Max Fire</strong><span class="fd-links"><a href="./assets/direcao/air.webp" target="_blank" rel="noopener" aria-label="Abrir Nike Air Max Fire em tamanho original, versão Cor">Cor ↗</a><a href="./assets/direcao/air-felp.webp" target="_blank" rel="noopener" aria-label="Abrir Nike Air Max Fire em tamanho original, versão Felp">Felp ↗</a></span></figcaption>
+          </figure>
+          <figure>
+            <div class="fd-compare" style="--split:36%">
+              <img src="./assets/direcao/bleu.webp" width="1080" height="1080" alt="Frasco azul de perfume em meio a respingos" loading="lazy" decoding="async">
+              <img src="./assets/direcao/bleu-felp.webp" width="1081" height="1080" alt="Frasco prateado com o símbolo Felpdesigner" loading="lazy" decoding="async">
+              <b aria-hidden="true">↔</b>
+              <input type="range" min="0" max="100" value="36" aria-label="Comparar versões de Bleu de Chanel">
+            </div>
+            <figcaption><strong>Bleu de Chanel</strong><span class="fd-links"><a href="./assets/direcao/bleu.webp" target="_blank" rel="noopener" aria-label="Abrir Bleu de Chanel em tamanho original, versão Cor">Cor ↗</a><a href="./assets/direcao/bleu-felp.webp" target="_blank" rel="noopener" aria-label="Abrir Bleu de Chanel em tamanho original, versão Felp">Felp ↗</a></span></figcaption>
+          </figure>
+          <figure>
+            <div class="fd-compare" style="--split:64%">
+              <img src="./assets/direcao/suv.webp" width="1080" height="1080" alt="SUV preto em um cenário claro" loading="lazy" decoding="async">
+              <img src="./assets/direcao/suv-felp.webp" width="1080" height="1080" alt="SUV branco com o símbolo Felpdesigner na grade" loading="lazy" decoding="async">
+              <b aria-hidden="true">↔</b>
+              <input type="range" min="0" max="100" value="64" aria-label="Comparar versões de Mercedes-Benz">
+            </div>
+            <figcaption><strong>Mercedes-Benz</strong><span class="fd-links"><a href="./assets/direcao/suv.webp" target="_blank" rel="noopener" aria-label="Abrir Mercedes-Benz em tamanho original, versão Cor">Cor ↗</a><a href="./assets/direcao/suv-felp.webp" target="_blank" rel="noopener" aria-label="Abrir Mercedes-Benz em tamanho original, versão Felp">Felp ↗</a></span></figcaption>
+          </figure>
+          <figure>
+            <div class="fd-compare" style="--split:36%">
+              <img src="./assets/direcao/cola.webp" width="1080" height="1080" alt="Lata vermelha entre respingos de refrigerante" loading="lazy" decoding="async">
+              <img src="./assets/direcao/cola-felp.webp" width="1081" height="1080" alt="Lata branca com o símbolo Felpdesigner" loading="lazy" decoding="async">
+              <b aria-hidden="true">↔</b>
+              <input type="range" min="0" max="100" value="36" aria-label="Comparar versões de Coca-Cola">
+            </div>
+            <figcaption><strong>Coca-Cola</strong><span class="fd-links"><a href="./assets/direcao/cola.webp" target="_blank" rel="noopener" aria-label="Abrir Coca-Cola em tamanho original, versão Cor">Cor ↗</a><a href="./assets/direcao/cola-felp.webp" target="_blank" rel="noopener" aria-label="Abrir Coca-Cola em tamanho original, versão Felp">Felp ↗</a></span></figcaption>
+          </figure>
+        </div>
+        <div class="fd-story-head">
+          <div><p class="fd-label">Série autoral / Felpdesigner</p><h3>Qual o peso do futuro?</h3></div>
+          <div class="fd-arrows">
+            <span class="fd-label" aria-live="polite">01 / 06</span>
+            <button type="button" aria-label="Arte anterior" disabled>←</button>
+            <button type="button" aria-label="Próxima arte">→</button>
+          </div>
+        </div>
+        <div class="fd-story" tabindex="0" role="region" aria-label="Galeria de arte autoral">
+          <figure><a href="./assets/direcao/futuro.webp" target="_blank" rel="noopener"><img src="./assets/direcao/futuro.webp" width="1080" height="1080" alt="Qual o peso do futuro? Personagem diante do mar revolto" loading="lazy" decoding="async"></a></figure>
+          <figure><a href="./assets/direcao/amanha.webp" target="_blank" rel="noopener"><img src="./assets/direcao/amanha.webp" width="1080" height="1080" alt="Quanto pesa uma ideia capaz de mudar o amanhã? Raios sobre o mar" loading="lazy" decoding="async"></a></figure>
+          <figure><a href="./assets/direcao/concepts.webp" target="_blank" rel="noopener"><img src="./assets/direcao/concepts.webp" width="1080" height="1080" alt="Breaking Concepts em uma embalagem sobre piso metálico" loading="lazy" decoding="async"></a></figure>
+          <figure><a href="./assets/direcao/poster.webp" target="_blank" rel="noopener"><img src="./assets/direcao/poster.webp" width="1080" height="1080" alt="Pôster rosa sobre a evolução do design" loading="lazy" decoding="async"></a></figure>
+          <figure><a href="./assets/direcao/rua.webp" target="_blank" rel="noopener"><img src="./assets/direcao/rua.webp" width="2048" height="2048" alt="Pôster laranja sobre a evolução do design em um abrigo de ônibus" loading="lazy" decoding="async"></a></figure>
+          <figure><a href="./assets/direcao/cidade.webp" target="_blank" rel="noopener"><img src="./assets/direcao/cidade.webp" width="1080" height="1080" alt="Seguimos em direção ao futuro em um ponto de ônibus à noite" loading="lazy" decoding="async"></a></figure>
+        </div>
+        <div class="fd-invite"><p>Como você quer que sua marca seja vista?</p>
+          <a href="https://wa.me/5548920023095?text=Ol%C3%A1%2C%20Felipe!%20Vi%20os%20estudos%20de%20dire%C3%A7%C3%A3o%20de%20arte%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20a%20minha%20marca." target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp ↗</a>
+        </div>
+      </div>
+      <script>
+      (() => {
+        const root = document.getElementById('direcao');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        root.querySelectorAll('.fd-compare').forEach(frame => {
+          const slider = frame.querySelector('input');
+          const update = () => {
+            frame.style.setProperty('--split',slider.value+'%');
+            slider.setAttribute('aria-valuetext',slider.value+'% em cor, '+(100-slider.value)+'% Felpdesigner');
+          };
+          slider.addEventListener('input',update);
+          update();
+        });
+        const rail = root.querySelector('.fd-story');
+        const items = [...rail.querySelectorAll('figure')];
+        const [prev,next] = root.querySelectorAll('.fd-arrows button');
+        const count = root.querySelector('.fd-arrows span');
+        let current = -1;
+        function sync(){
+          const mid = rail.getBoundingClientRect().left + rail.clientWidth/2;
+          const distances = items.map(el => {
+            const rect = el.getBoundingClientRect();
+            return Math.abs(rect.left+rect.width/2-mid);
+          });
+          const index = distances.indexOf(Math.min(...distances));
+          if(current===index)return;
+          current=index;
+          items.forEach((el,i)=>el.classList.toggle('current',i===index));
+          count.textContent = String(index+1).padStart(2,'0')+' / 06';
+          prev.disabled = index===0;
+          next.disabled = index===items.length-1;
+        }
+        function go(index){
+          if(!items[index])return;
+          const rect=items[index].getBoundingClientRect();
+          rail.scrollBy({left:rect.left+rect.width/2-rail.getBoundingClientRect().left-rail.clientWidth/2,behavior:reduced.matches?'instant':'smooth'});
+        }
+        prev.onclick=()=>go(current-1);
+        next.onclick=()=>go(current+1);
+        rail.addEventListener('keydown',e=>{
+          if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+          e.preventDefault();
+          go(current+(e.key==='ArrowRight'?1:-1));
+        });
+        rail.addEventListener('scroll',sync,{passive:true});
+        window.addEventListener('resize',sync);
+        sync();
+        rail.dataset.ready='';
+      })();
+      </script>
 
       <div class="work-grid">
         <a class="work-card work-featured reveal" href="./senador-side.html">
