@@ -60,6 +60,21 @@
     @media (hover:none) {#cartoes .touch-tip {display:inline} #cartoes .mouse-tip {display:none}}
     @media (prefers-reduced-motion:reduce) {#cartoes button img {transition:none;transform:none!important}}
   </style>
+  <style>
+    #wallpapers {overflow:hidden;scroll-margin-top:100px;margin-block:clamp(32px,5vw,80px);background:#050505}
+    #wallpapers button {display:block;width:100%;overflow:hidden;background:none;border:0;padding:0;cursor:pointer}
+    #wallpapers button:focus-visible {outline:2px solid white;outline-offset:-3px}
+    #wallpapers .wall-track,#wallpapers .wall-set {display:flex;width:max-content;flex:none}
+    #wallpapers img {display:block;flex:none;width:clamp(145px,18vw,300px);height:auto;aspect-ratio:918/2048;pointer-events:none}
+    #wallpapers .wall-track {animation:wall-slide 9s linear infinite paused}
+    #wallpapers[data-visible] button[aria-pressed="true"] .wall-track {animation-play-state:running}
+    @keyframes wall-slide {to {transform:translate3d(-50%,0,0)}}
+    @media (prefers-reduced-motion:reduce) {
+      #wallpapers button {overflow-x:auto;cursor:auto}
+      #wallpapers .wall-track {animation:none!important}
+      #wallpapers .wall-set[aria-hidden] {display:none}
+    }
+  </style>
 </head>
 <body>
   <div class="felp-intro" aria-hidden="true"></div>
@@ -355,6 +370,56 @@
       })();
       </script>
     </section>
+
+    <section id="wallpapers" aria-label="Papéis de parede Felpdesigner">
+      <button type="button" aria-label="Movimento automático das imagens" aria-pressed="true">
+        <span class="wall-track">
+          <span class="wall-set">
+            <img src="./assets/wallpapers/wallpaper-black-necta.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-ffelpdesigner.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-block.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-eagle.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-big.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-rain.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-versus.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-block-black.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-block-try.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-01.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-track.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-big-felp.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-00.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-000.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-00-flow.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-01-flow.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-02-flow.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+          </span>
+        </span>
+      </button>
+    </section>
+    <script>
+    (() => {
+      const reel = document.getElementById('wallpapers');
+      const control = reel.querySelector('button');
+      const set = reel.querySelector('.wall-set');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const copy = set.cloneNode(true);
+      copy.setAttribute('aria-hidden','true');
+      set.after(copy);
+      const mode = () => {
+        control.toggleAttribute('aria-disabled', reduced.matches);
+        control.setAttribute('aria-pressed', String(!reduced.matches));
+      };
+      mode();
+      reduced.addEventListener('change',mode);
+      control.addEventListener('click', () => {
+        if (!reduced.matches) control.setAttribute('aria-pressed', String(control.getAttribute('aria-pressed') !== 'true'));
+      });
+      new IntersectionObserver(([entry]) => {
+        reel.toggleAttribute('data-visible',entry.isIntersecting);
+      }).observe(reel);
+    })();
+    </script>
 
     <section id="manifesto" class="manifesto manifesto--artwork section-shell">
       <div class="manifesto-copy reveal">
