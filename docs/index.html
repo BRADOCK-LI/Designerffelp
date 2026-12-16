@@ -266,6 +266,17 @@ body:has(dialog[open]){overflow:hidden}
 #manifesto canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:difference}
 @media(forced-colors:active){#manifesto canvas{display:none}}
 </style>
+<style>
+#fd-motion{position:relative;isolation:isolate}
+#fd-motion .fm-liquid{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);width:100vw;height:100%;top:0;z-index:-1}
+@media (forced-colors:none){
+  #fd-motion.has-liquid>div:first-child{mix-blend-mode:difference;color:white}
+  #fd-motion.has-liquid button{color:#dedede;border-color:#888;transition:padding .25s}
+  #fd-motion.has-liquid button:is(:hover,[aria-pressed=true]){color:white;border-color:white}
+  #fd-motion.has-liquid .exit-film{color:white;border-color:#aaa}
+}
+@media (forced-colors:active){#fd-motion .fm-liquid{display:none}}
+</style>
 </head>
 <body>
   <header class="site-header" data-header>
@@ -389,8 +400,143 @@ body:has(dialog[open]){overflow:hidden}
             drop.style.cssText = '--x:'+Math.cos(angle)*2600+'%;--y:'+(Math.sin(angle)*2000-450)+'%;--size:'+(0.5+n%5*.35)+';--delay:'+(n%9)*.045+'s';
             shots[3].append(drop);
           }
-          let observer, current=0;
-          function show(index,play=true){
+          // A single liquid layer shares the start time of the selected product.
+          const liquid = (() => {
+            const layer=document.createElement('canvas');
+            const pen=layer.getContext('2d');
+            if(!pen || !CSS.supports('mix-blend-mode','difference')) return ()=>{};
+            layer.className='fm-liquid';
+            layer.setAttribute('aria-hidden','true');
+            box.insertBefore(layer,box.lastElementChild);
+            box.classList.add('has-liquid');
+            const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+            let white=false, frame=0, w,h;
+            const tone=()=>white?'#fff':'#000';
+            function rest(){
+              cancelAnimationFrame(frame);
+              pen.globalAlpha=1;
+              pen.fillStyle=tone();
+              pen.fillRect(0,0,w,h);
+            }
+            function fit(){
+              const scale=Math.min(1,1500/layer.clientWidth);
+              w=layer.width=Math.max(1,Math.round(layer.clientWidth*scale));
+              h=layer.height=Math.max(1,Math.round(layer.clientHeight*scale));
+              rest();
+            }
+            fit();
+            if(window.ResizeObserver) new ResizeObserver(fit).observe(layer);
+            else addEventListener('resize',fit);
+            reduced.addEventListener('change',rest);
+            const tau=Math.PI*2;
+            function lens(x,y,a,b,alpha){
+              pen.save();
+              pen.translate(x,y);
+              pen.scale(a,b);
+              const g=pen.createRadialGradient(0,0,0,0,0,1);
+              g.addColorStop(0,white?'#000':'#fff');
+              g.addColorStop(1,white?'#0000':'#fff0');
+              pen.globalAlpha=alpha;
+              pen.fillStyle=g;
+              pen.fillRect(-1,-1,2,2);
+              pen.restore();
+            }
+            return index=>{
+              white=!white;
+              cancelAnimationFrame(frame);
+              if(reduced.matches){rest();return}
+              const duration=[1640,2500,2400,2010][index];
+              const ink=white?'#000':'#fff';
+              const start=performance.now();
+              const unit=Math.min(w,h);
+              function draw(now){
+                const ms=Math.max(0,now-start), t=ms/duration;
+                if(t>=1){rest();return}
+                pen.globalAlpha=1;
+                pen.fillStyle=tone();
+                pen.fillRect(0,0,w,h);
+                // Sweep the previous color away with a rippling edge.
+                if(ms<560){
+                  const p=ms/560;
+                  pen.fillStyle=ink;
+                  pen.beginPath();
+                  pen.moveTo(w,0);
+                  for(let j=0;j<=60;j++){
+                    const v=j/60;
+                    const edge=1.32*(1-(1-p)**3)-.16+.09*Math.sin(6*v+7*p+index)+.04*Math.cos(14*v-5*p);
+                    pen.lineTo(w*edge,v*h);
+                  }
+                  pen.lineTo(w,h);
+                  pen.closePath();
+                  pen.fill();
+                }
+                pen.strokeStyle=ink;
+                const fade=Math.sin(Math.PI*t);
+                // Contour lines in the liquid follow the product's rhythm.
+                for(let n=0;n<16;n++){
+                  const k=n/15;
+                  pen.beginPath();
+                  for(let j=0;j<=80;j++){
+                    const u=j/80;
+                    const phase=t*tau*(index===2?1.7:1);
+                    const y=.78+.14*Math.sin(6*u+phase+index)+
+                      .07*Math.cos(11*u-phase+k)+k*(.16+.11*Math.sin(7*u+phase));
+                    pen.lineTo(u*w,y*h);
+                  }
+                  pen.globalAlpha=fade*(n===0?.26:.09);
+                  pen.lineWidth=n===0?2:1;
+                  pen.stroke();
+                }
+                if(index===0){
+                  for(const delay of [420,640]){
+                    const p=(ms-delay)/1000;
+                    if(p<0||p>=1)continue;
+                    const r=1-(1-p)**2;
+                    for(let n=0;n<5;n++){
+                      pen.beginPath();
+                      pen.ellipse(.61*w,.73*h,w*(.05+.82*r)*(1-n*.037),h*(.02+.42*r)*(1-n*.045),0,0,tau);
+                      pen.lineWidth=n===0?3:1;
+                      pen.globalAlpha=(1-p)*.35/(1+n*.5);
+                      pen.stroke();
+                    }
+                  }
+                }else if(index===1){
+                  const x=w*(1.45-1.9*(.5-.5*Math.cos(t*Math.PI)));
+                  pen.save();
+                  pen.translate(x,h/2);
+                  pen.rotate(.35);
+                  lens(0,0,w*.2,h*1.5,.25*fade);
+                  lens(0,0,w*.009,h*1.4,.22*fade);
+                  pen.restore();
+                }else if(index===2){
+                  const f=Math.max(0,Math.min(1,(t-.18)/.09,(1-t)/.24));
+                  const pulse=1+.4*Math.max(0,1-Math.abs(t-.27)/.12);
+                  for(const y of [.37,.49]){
+                    lens(w*.44,h*y,w*.64*pulse,h*.066,.17*f);
+                    lens(w*.44,h*y,w*.72*pulse,2.5,.32*f);
+                  }
+                }else{
+                  for(let n=0;n<32;n++){
+                    const p=(ms-n%9*45)/1650;
+                    if(p<=0||p>=1)continue;
+                    const r=1-(1-p)**3, angle=n*2.4;
+                    const x=w*(.52+.54*r*Math.cos(angle));
+                    const y=h*(.35+r*(.44*Math.sin(angle)-.14)+.32*p*p);
+                    const size=unit*.013*(.5+n%5*.35);
+                    pen.globalAlpha=.33*Math.min(1,p/.12,(1-p)/.42);
+                    pen.lineWidth=1.2;
+                    pen.beginPath();pen.arc(x,y,size,0,tau);pen.stroke();
+                    lens(x-size*.3,y-size*.3,size*.6,size*.6,pen.globalAlpha);
+                  }
+                }
+                frame=requestAnimationFrame(draw);
+              }
+              frame=requestAnimationFrame(draw);
+            };
+          })();
+          let observer, current=0, revision=0;
+          function show(index,play=true,manual=false){
+            const request=++revision;
             current=index;
             box.classList.remove('fm-play');
             shots.forEach((shot,i)=>{
@@ -401,7 +547,8 @@ body:has(dialog[open]){overflow:hidden}
             const image=shots[index].querySelector('img');
             image.loading='eager';
             const start=()=>{
-              if(current!==index)return;
+              if(request!==revision)return;
+              if(manual)liquid(index);
               void box.offsetWidth;
               box.classList.add('fm-play');
             };
@@ -412,7 +559,7 @@ body:has(dialog[open]){overflow:hidden}
           box.querySelector('.fm-select').hidden=false;
           keys.forEach((key,i)=>key.addEventListener('click',()=>{
             observer?.disconnect();
-            show(i);
+            show(i,true,true);
           }));
           if('IntersectionObserver' in window){
             observer=new IntersectionObserver(entries=>{
