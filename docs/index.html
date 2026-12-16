@@ -242,6 +242,21 @@ body:has(dialog[open]){overflow:hidden}
  .pathways-heading .kicker,.about-intro h2{margin-bottom:0}
  .hero-copy,.service-row p,.studio-strip{font-size:15px}
 }
+/* Monochrome reveal, confined to the opening spread. */
+@media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none){
+  .hero.hero--motion::before{inset:0 calc(50% - 50vw);background-color:#050506}
+  .hero.hero--motion::after{
+    content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:1;
+    background:white;pointer-events:none;mix-blend-mode:difference;
+    clip-path:circle(0% at var(--ink-x,50%) var(--ink-y,50%));
+    transition:clip-path .58s cubic-bezier(.55,0,.25,1)
+  }
+  .hero.hero--motion.ink-light::after{
+    clip-path:circle(143% at var(--ink-x,50%) var(--ink-y,50%));
+    transition:clip-path .92s cubic-bezier(.16,.74,.26,1)
+  }
+  .hero .hero-motion{z-index:2}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
@@ -908,6 +923,29 @@ body:has(dialog[open]){overflow:hidden}
  document.querySelector('.site-header').addEventListener('focusout',e=>{
    if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setMenuOpen(false);
  });
+})();
+</script>
+<script>
+(() => {
+  const cover=document.querySelector('.hero--motion');
+  const hover=matchMedia('(any-hover:hover) and (any-pointer:fine) and (forced-colors:none)');
+  const reset=()=>cover.classList.remove('ink-light');
+  function reveal(event){
+    if(event.pointerType!=='mouse'||!hover.matches||event.target.closest('.hero-motion')){reset();return}
+    if(cover.classList.contains('ink-light'))return;
+    const rect=cover.getBoundingClientRect();
+    const x=event.clientX-rect.left+(innerWidth-rect.width)/2;
+    cover.style.setProperty('--ink-x',x+'px');
+    cover.style.setProperty('--ink-y',(event.clientY-rect.top)+'px');
+    cover.classList.add('ink-light');
+  }
+  cover.addEventListener('pointerover',reveal);
+  cover.addEventListener('pointermove',reveal,{passive:true});
+  cover.addEventListener('pointerleave',reset);
+  cover.addEventListener('pointercancel',reset);
+  window.addEventListener('blur',reset);
+  document.addEventListener('visibilitychange',reset);
+  hover.addEventListener('change',reset);
 })();
 </script>
 </body>
