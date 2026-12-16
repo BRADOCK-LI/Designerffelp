@@ -260,6 +260,12 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
+<style>
+#manifesto{position:relative;isolation:isolate;width:100%;padding-inline:max(5.5%, (100% - 1460px)/2);padding-block:calc(var(--gap)*.65);background:#000}
+#manifesto .manifesto-artwork{position:relative;z-index:2}
+#manifesto canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:difference}
+@media(forced-colors:active){#manifesto canvas{display:none}}
+</style>
 </head>
 <body>
   <header class="site-header" data-header>
@@ -946,6 +952,77 @@ body:has(dialog[open]){overflow:hidden}
   window.addEventListener('blur',reset);
   document.addEventListener('visibilitychange',reset);
   hover.addEventListener('change',reset);
+})();
+</script>
+<script>
+(() => {
+  const section = document.getElementById('manifesto');
+  if (!CSS.supports('mix-blend-mode','difference')) return;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.setAttribute('aria-hidden','true');
+  section.append(canvas);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let light = false, frame = 0;
+  function settle(){
+    cancelAnimationFrame(frame);
+    ctx.fillStyle = light ? '#fff' : '#000';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  }
+  function resize(){
+    canvas.width = section.clientWidth;
+    canvas.height = section.clientHeight;
+    settle();
+  }
+  resize();
+  new ResizeObserver(resize).observe(section);
+  calm.addEventListener('change',settle);
+  function change(next,event){
+    if (light === next) return;
+    light = next;
+    cancelAnimationFrame(frame);
+    if (calm.matches) return settle();
+    const {width:w,height:h} = canvas;
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    const radius = Math.hypot(Math.max(x,w-x),Math.max(y,h-y));
+    const size = Math.max(12,Math.ceil(Math.sqrt(w*h/4200)));
+    const tiles = [];
+    for(let i=0;i<w;i+=size){
+      for(let j=0;j<h;j+=size){
+        const d = Math.hypot(i-x,j-y)/radius;
+        tiles.push({i,j,delay:400*d+Math.random()*155});
+      }
+    }
+    tiles.sort((a,b)=>a.delay-b.delay);
+    const start = performance.now();
+    let first = 0;
+    ctx.fillStyle = light ? '#fff' : '#000';
+    function draw(now){
+      for(let k=first;k<tiles.length;k++){
+        const {i,j,delay} = tiles[k];
+        const t = (now-start-delay)/110;
+        if(t<0) break;
+        const inset = Math.floor(size*.5*Math.max(0,1-t)**2);
+        ctx.fillRect(i+inset,j+inset,size-2*inset,size-2*inset);
+        if(t>=1) first++;
+      }
+      if(first<tiles.length) frame=requestAnimationFrame(draw);
+      else settle();
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  section.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse') change(true,e);
+  });
+  section.addEventListener('pointerleave',e=>{
+    if(e.pointerType==='mouse') change(false,e);
+  });
+  section.addEventListener('click',e=>{
+    if(e.target.closest('a,button') || e.pointerType==='mouse') return;
+    change(!light,e);
+  });
 })();
 </script>
 </body>
