@@ -8,45 +8,10 @@
   <meta property="og:title" content="Felpdesigner | Branding e Identidade Visual para Negócios" />
   <meta property="og:description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
   <title>Felpdesigner | Branding e Identidade Visual para Negócios</title>
-  <link rel="preload" as="image" href="./assets/wallpaperb2.png" />
+  <link rel="preload" as="image" href="./assets/elemento-projeto001-poster.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261111-6" />
-  <link rel="stylesheet" href="./home-experimental.css?v=20261120-2" />
-  <link rel="stylesheet" href="./hero-motion.css?v=20261211-1" />
-  <link rel="stylesheet" href="./manifesto-artwork.css?v=20261212-1" />
-  <style id="felp-intro">
-    /* Decorative first paint only. Never gate content on media loading. */
-    @media (prefers-reduced-motion: no-preference) {
-      .felp-intro {
-        position: fixed;
-        inset: 0 0 auto;
-        height: 2px;
-        pointer-events: none;
-        z-index: 1001;
-        opacity: 0;
-        transform-origin: left;
-        background: linear-gradient(90deg, #ffffff38, #ddd 84%, #fff);
-        box-shadow: 0 0 10px #ffffff75;
-        animation: felp-trace 780ms cubic-bezier(.22,.7,.28,1) both;
-      }
-      .site-header .brand-lockup > span {
-        display: inline-block;
-        animation: felp-signature 520ms cubic-bezier(.2,.75,.2,1) both;
-      }
-      @keyframes felp-trace {
-        0% { transform: scaleX(0); opacity: 1; }
-        72% { transform: scaleX(1); opacity: 1; }
-        100% { transform: scaleX(1); opacity: 0; }
-      }
-      @keyframes felp-signature {
-        from { translate: 0 -5px; opacity: .55; }
-        55% { text-shadow: 0 0 12px #ffffff70; }
-        to { translate: none; opacity: 1; text-shadow: none; }
-      }
-    }
-  </style>
   <style>
     #cartoes {max-width:min(760px,82svh);margin:clamp(48px,6vw,96px) auto;scroll-margin-top:104px}
     #cartoes figcaption {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;font:12px 'DM Mono',monospace;color:#ddd}
@@ -157,11 +122,131 @@
     @media(max-width:700px){.fd-story{--side:78vw}.fd-invite a{text-align:center;width:100%}}
     @media(prefers-reduced-motion:reduce){.fd-story img{transition:none!important;transform:none!important}}
   </style>
+<style id="felp-v2">
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#313133;--paper:#f3f3f0;--mono:500 11px/1.5 'DM Mono',monospace;--gap:clamp(72px,10vw,166px);scroll-padding-top:82px}
+body,h1,h2,h3,figure,p{margin:0}
+body{background:#050506;color:var(--paper);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+a,button{color:inherit;font:inherit;text-decoration:none}
+button{cursor:pointer;background:none;border:none;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #9edfff;outline-offset:5px}
+::selection{background:#dfedff;color:#050505}
+.section-shell,.site-footer{width:min(89%,1460px);margin:auto}
+.site-header,.nav,.hero-actions,.hero-motion-caption,.site-footer,.footer-meta,.social-links,.hero-footer,.ticker-track{display:flex;align-items:center;gap:clamp(16px,2.5vw,48px)}
+.site-header,.hero-motion-caption,.site-footer,.hero-footer{justify-content:space-between}
+.site-header{position:sticky;top:0;background:#050506ee;z-index:15;padding:16px 5.5%;border-bottom:1px solid #ffffff1f}
+.brand-lockup{font:700 22px 'Space Grotesk',Arial,sans-serif;letter-spacing:-.07em}
+.brand-lockup em{font-weight:500;font-style:normal;color:#aaa}
+.nav{font-size:14px}.nav a:hover,.social-links a:hover,.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.nav-cta,.hero-motion-sound,.exit-film{border:1px solid #666;border-radius:40px;padding:9px 18px}
+.menu-toggle{display:none}
+.scroll-progress{position:fixed;top:0;left:0;z-index:20;background:linear-gradient(90deg,#575757,white);height:2px;width:var(--scroll-progress,0%)}
+h1,h2,h3,.big-cta,.btn{font-family:'Space Grotesk',Arial,sans-serif;font-weight:500;letter-spacing:-.063em;line-height:1.01;text-wrap:balance}
+h1{font-size:clamp(52px,6.7vw,124px);margin:.3em 0;line-height:.97}
+h1 span,.contact h2 span{color:#babdc3;background:linear-gradient(110deg,#888 0%,#fff 35%,#94979e 76%,#ddd);background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(40px,5.6vw,100px);max-width:17ch}
+h3{font-size:clamp(24px,2.6vw,48px)}
+p{color:#bbbcc0;max-width:55ch;text-wrap:pretty}
+.eyebrow,.kicker,.hero-footer,.hero-motion-caption,.site-footer,.pathway-index,.service-row>span,.exit-film,.ticker,.menu-toggle{font:var(--mono);text-transform:uppercase;letter-spacing:.085em;color:#c2c3c7}
+.kicker{margin-bottom:24px}.eyebrow:before,.kicker:before{content:'';display:inline-block;width:24px;height:1px;vertical-align:middle;margin-right:10px;background:currentColor}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:32px 4%;min-height:calc(100svh - 75px);padding:clamp(38px,5vw,100px) 0 18px;position:relative;isolation:isolate}
+.hero:before{content:'';position:absolute;inset:0 -5vw;z-index:-1;background:radial-gradient(ellipse at var(--pointer-x,75%) var(--pointer-y,40%),#24262b 0%,transparent 52%)}
+.hero-content,.hero-motion,.section-head>*,.manifesto>*,.about>*,.service-row>*,.pathway-card{min-width:0}
+.hero-copy{max-width:43ch;font-size:clamp(16px,1.2vw,21px)}
+.hero-actions{margin-top:32px;flex-wrap:wrap;gap:12px 24px}
+.btn,.big-cta{font-size:16px;letter-spacing:-.03em;display:inline-flex;align-items:center;gap:18px;min-height:46px}
+.btn-light,.big-cta{border-radius:48px;background:var(--paper);color:#080808;padding:16px 24px}
+.btn-outline{border-bottom:1px solid #888}
+.hero-motion{position:relative;transform:scale(var(--zoom,1));transform-origin:center}
+.hero-motion:before{content:'';position:absolute;inset:-1px;background:linear-gradient(130deg,#888,#181818 32%,#111 72%,#858585);z-index:-1}
+.hero-motion-video{display:block;width:100%;height:auto;aspect-ratio:1;background:#000;object-fit:contain}
+.hero-motion-caption{background:#0a0a0b;padding:12px 16px;gap:8px}
+.hero-motion-sound{color:white;white-space:nowrap}.hero-footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;align-self:end}
+.ticker{overflow:hidden;margin-top:30px;background:#e6e6e3;color:#080808;padding:15px 0}
+.ticker-track{width:max-content;font-size:clamp(13px,1.5vw,22px);gap:4vw;transform:translateX(var(--drift,0%))}
+.manifesto,.about,.section-head,.pathways-heading{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px 6%}
+.manifesto,.about,.section,.project-pathways,.brand-system,.contact{padding-top:var(--gap)}
+.manifesto-artwork img{width:100%;height:auto;display:block}.manifesto-artwork,.fd-story a,.optical-pair a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Ccircle cx='18' cy='18' r='16' fill='black' stroke='white'/%3E%3Cpath d='M10 18h16M18 10v16' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 18 18,zoom-in}
+.manifesto-artwork{transform:scale(var(--art,1));transform-origin:center}
+.manifesto h2,.about h2{margin-bottom:30px}
+.section-head,.about,.pathways-heading{padding-bottom:clamp(32px,5vw,84px)}
+.section-head>p,.pathways-heading>p:last-child{align-self:end}
+#direcao{max-width:none;margin-bottom:0}
+#fd-motion{margin:0;padding-block:24px}
+#fd-motion>div:last-child{width:min(100%,70svh);justify-self:end}
+#fd-motion .exit-film{display:none}
+.film.is-long #fd-motion{position:sticky;top:82px;height:calc(100svh - 90px);border:0}
+.film.is-long{height:286svh}
+.film.is-long #fd-motion .exit-film{display:inline-block;margin-top:18px}
+#fd-motion button[aria-pressed=true]{background:linear-gradient(90deg,#ffffff10,transparent);padding-inline:10px}
+#fd-motion button{transition:padding .25s,color .25s}
+#fd-motion h3{font-size:clamp(36px,min(4.7vw,7svh),78px);margin-bottom:24px}
+.fd-story-head{margin-top:var(--gap)}
+#cartoes{max-width:min(900px,86svh)}
+#wallpapers{margin:0}#wallpapers .wall-track{animation-duration:24s}
+.about{border-bottom:1px solid var(--line)}
+.about-copy p+p{margin-top:20px}.about-lead{color:#eee;font-size:clamp(22px,2vw,34px);line-height:1.3;letter-spacing:-.04em}
+.palette{display:flex}.palette div{flex:1;min-width:0;background:var(--swatch);height:clamp(80px,11vw,180px);display:flex;align-items:end;padding:1vw;font:var(--mono);transition:flex .5s}
+.palette div:hover{flex:1.6}.palette div:nth-child(n+5){color:black}
+.studio-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.studio-strip span,.studio-strip small{display:block;color:#aaa}.studio-strip span{font:var(--mono);margin-bottom:12px}
+.service-row{display:grid;grid-template-columns:6% 40% 1fr;gap:3%;align-items:center;border-top:1px solid var(--line);padding:clamp(24px,3vw,52px) 0}
+.service-row h3{transition:translate .35s}.service-row:hover h3{translate:8px 0}
+.pathways-heading .kicker{grid-column:1/-1}
+.pathways-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pathway-card{position:relative;display:flex;flex-direction:column;padding:clamp(20px,2.4vw,44px);border:1px solid #383838;background:radial-gradient(circle at var(--path-x,95%) var(--path-y,0%),#232428,transparent 68%),#0c0c0e}
+.pathway-card:hover{border-color:#ddd}.pathway-symbol{position:absolute;right:7%;top:6%;font-size:26px}
+.pathway-card h3{margin:60px 0 20px}.pathway-card p{margin-bottom:38px}.pathway-link{margin-top:auto}
+.pathways-footnote{margin-top:24px;max-width:none}.pathways-footnote a{text-decoration:underline}
+.contact{text-align:center;padding-bottom:56px}.contact h2,.contact p{margin:0 auto 32px}
+.contact h2{font-size:clamp(44px,7vw,128px)}.big-cta{font-size:clamp(16px,1.6vw,28px);padding:22px 30px}
+.social-links{justify-content:center;flex-wrap:wrap;margin-top:60px}.site-footer{border-top:1px solid var(--line);padding-block:24px}
+dialog{border:0;background:#070708;color:white;padding:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh}
+dialog::backdrop{background:black}dialog[open]{display:grid;place-items:center}
+dialog img{max-width:96vw;max-height:82dvh;cursor:zoom-out}dialog button{position:absolute;right:3vw;top:2vh;background:#202020;border-radius:36px;padding:10px 20px}
+body:has(dialog[open]){overflow:hidden}
+@keyframes lift{from{opacity:.15;transform:translateY(24px)}}
+@keyframes aperture{from{clip-path:inset(46% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-content,.in-view:not(.manifesto-artwork){animation:lift .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0s) backwards}
+ .hero-motion{animation:aperture .95s cubic-bezier(.18,.8,.2,1)}
+ .btn,.big-cta,.pathway-card{transition:transform .24s,border-color .3s;transform:translate(var(--mag-x,0),var(--mag-y,0))}
+ .btn-light:hover,.big-cta:hover{background:#c9d4e4}
+}
+@media(max-width:980px){
+ .js-enabled .menu-toggle{display:block;padding:9px}
+ .js-enabled .nav{display:none}
+ .js-enabled .nav.open{display:flex;position:absolute;inset:100% 0 auto;flex-direction:column;background:#090909;padding:32px;font-size:22px;max-height:80dvh;overflow:auto;border-bottom:1px solid #444}
+ html:not(.js-enabled) .site-header{position:relative;flex-wrap:wrap}
+ .nav{flex-wrap:wrap}.pathways-grid{grid-template-columns:1fr}.pathway-card h3{margin:32px 0 12px}
+ .pathway-card p{margin-bottom:18px}.studio-strip{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .hero,.manifesto,.about,.section-head,.pathways-heading{grid-template-columns:1fr;gap:24px}
+ .hero{min-height:auto}.hero-motion{width:min(100%,510px);justify-self:center}
+ h1{font-size:clamp(46px,12.2vw,82px)}
+ .hero-footer{font-size:9px;gap:6px}.hero-footer span:nth-last-child(-n+2){display:none}
+ .hero-actions{gap:10px 16px;margin-top:20px}.btn{font-size:14px;gap:9px}.btn-light{padding:14px 16px}
+ .hero-motion-caption{font-size:9px}.hero-motion-sound{padding:10px}
+ #fd-motion>div{flex:none}
+ #fd-motion>div:last-child{align-self:center;width:min(100%,54svh)}
+ #fd-motion h3{font-size:clamp(25px,6.6vw,42px);margin:6px 0 14px}
+ #fd-motion h3 br{display:none}#fd-motion h3 br+span{margin-left:.2em}
+ #fd-motion button[aria-pressed=true]{padding-inline:4px}
+ #fd-motion .exit-film{font-size:10px;padding:5px 10px}
+ .film.is-long #fd-motion{justify-content:center;padding:0;gap:12px}
+ .service-row{grid-template-columns:32px 1fr;gap:12px}.service-row p{grid-column:2}
+ .site-footer,.footer-meta{flex-wrap:wrap;gap:12px}.footer-meta span{display:none}
+ .palette div{font-size:9px;writing-mode:vertical-rl;padding:7px}
+ .pathways-heading .kicker,.about-intro h2{margin-bottom:0}
+ .hero-copy,.service-row p,.studio-strip{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
 </head>
 <body>
-  <div class="felp-intro" aria-hidden="true"></div>
-  <div class="page-noise" aria-hidden="true"></div>
-
   <header class="site-header" data-header>
     <a class="brand-lockup" href="#top" aria-label="Felpdesigner — início">
       <span>FELP<em>DESIGNER</em></span>
@@ -172,6 +257,7 @@
     <nav class="nav" id="main-navigation" aria-label="Navegação principal" data-menu>
       <a href="#work">Projetos</a>
       <a href="#services">Serviços</a>
+      <a href="#process">Processo</a>
       <a href="#about">Sobre</a>
       <a href="#contact">Contato</a>
       <a class="nav-cta" href="https://wa.me/5548920023095?text=Ol%C3%A1%2C%20Felipe!%20Conheci%20seu%20trabalho%20pela%20Felpdesigner%20e%20quero%20entender%20como%20podemos%20desenvolver%20uma%20identidade%20visual%20profissional%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Vamos conversar ↗</a>
@@ -180,23 +266,19 @@
 
   <main id="top">
     <section class="hero hero--motion section-shell">
-      <div class="hero-grid-overlay" aria-hidden="true"></div>
-      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
-      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
-      <div class="hero-content reveal">
-        <p class="eyebrow">Felpdesigner / Branding & Identidade Visual</p>
-        <h1>Sua marca não precisa parecer maior. Precisa <span>mostrar seu verdadeiro valor.</span></h1>
-        <p class="hero-copy">Ajudo pequenos negócios a construir uma identidade visual profissional, comunicar seus diferenciais e transmitir mais confiança desde o primeiro contato.</p>
+      <div class="hero-content">
+        <p class="eyebrow">Felipe Araújo / Design de marcas</p>
+        <h1>Sua marca,<br><span>inesquecível.</span></h1>
+        <p class="hero-copy">Crio identidades visuais para pequenos negócios que querem ser reconhecidos na rua, nas redes e na memória de quem compra.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="#contact">Quero profissionalizar minha marca <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-light" href="#start-project">Começar um projeto <span aria-hidden="true">↗</span></a>
           <a class="btn btn-outline" href="#work">Explorar projetos <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-note">Para negócios que estão começando ou prontos para dar o próximo passo.</p>
       </div>
 
       <figure class="hero-motion" data-hero-motion>
         <video id="brand-motion" class="hero-motion-video" width="2000" height="2000"
-          controls loop muted playsinline preload="metadata"
+          controls loop muted playsinline preload="none"
           poster="./assets/elemento-projeto001-poster.webp"
           aria-label="Animação dos símbolos da Felpdesigner" data-hero-video>
           <source src="./assets/elemento-projeto001.mp4" type="video/mp4" />
@@ -213,15 +295,6 @@
           <a href="./assets/elemento-projeto001.mp4">Abrir o arquivo original</a>.
         </p>
       </figure>
-
-      <div class="hero-coordinate hero-coordinate-top" aria-hidden="true">
-        <span>FD—001</span>
-        <span>INDEPENDENT DESIGN STUDIO</span>
-      </div>
-      <div class="hero-coordinate hero-coordinate-side" aria-hidden="true">
-        <span>IDEIA</span><span>FORMA</span><span>PERCEPÇÃO</span>
-      </div>
-
       <div class="hero-footer">
         <span>Branding</span>
         <span>Art Direction</span>
@@ -238,26 +311,43 @@
       </div>
     </section>
 
+    <section id="manifesto" class="manifesto manifesto--artwork section-shell">
+      <div class="manifesto-copy reveal">
+        <p class="kicker">01 / Manifesto</p>
+        <h2>O que fica quando o logo sai?</h2>
+        <p>Uma cor na fachada. Uma letra na embalagem. O jeito de uma imagem se mover. Para mim, uma marca ganha força quando cada detalhe ajuda alguém a reconhecê-la.</p>
+      </div>
+      <figure class="manifesto-artwork reveal">
+        <a href="./assets/designer-que-constroi.png" target="_blank" rel="noopener"
+          aria-label="Abrir a arte Designer que constrói em tamanho original">
+          <img src="./assets/designer-que-constroi.png" width="2048" height="2048"
+            alt="Cartaz autoral da Felpdesigner: Designer que constrói, com um guindaste e os símbolos da marca."
+            loading="lazy" decoding="async" />
+        </a>
+      </figure>
+    </section>
     <section id="work" class="section section-shell">
       <div class="section-head reveal">
         <div>
-          <p class="kicker">Selected Work / 2026</p>
-          <h2>Projetos que constroem percepção.</h2>
+          <p class="kicker">02 / Projetos autorais</p>
+          <h2>A marca em cena.</h2>
         </div>
-        <p>Conheça projetos de identidade, direção de arte e comunicação visual. Cada trabalho parte de uma ideia e ganha forma em um sistema visual consistente.</p>
+        <p>Do tênis à lata, o símbolo da Felpdesigner muda de contexto. Escolha um produto para ver como o movimento acompanha sua forma.</p>
       </div>
 
       <div id="direcao">
+        <div class="film">
         <div id="fd-motion" role="region" aria-label="Direção de arte em movimento">
           <div>
             <p class="fd-label">Direção de arte / Série 01</p>
-            <h3>Um símbolo.<br>Quatro ritmos.</h3>
+            <h3>Um símbolo.<br><span>Quatro ritmos.</span></h3>
             <div class="fm-select" role="group" aria-label="Escolha uma cena ou selecione de novo para repetir" hidden>
               <button type="button" aria-pressed="true" aria-controls="fm-0"><small>01</small>Tênis</button>
               <button type="button" aria-pressed="false" aria-controls="fm-1"><small>02</small>Perfume</button>
               <button type="button" aria-pressed="false" aria-controls="fm-2"><small>03</small>SUV</button>
               <button type="button" aria-pressed="false" aria-controls="fm-3"><small>04</small>Lata</button>
             </div>
+            <a href="#serie" class="exit-film">Pular para a galeria ↓</a>
           </div>
           <div aria-live="polite">
             <figure id="fm-0" class="fm-shoe"><img width="1080" height="1080" src="./assets/direcao/motion-shoe.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"><i></i><i></i></figure>
@@ -265,6 +355,7 @@
             <figure id="fm-2" class="fm-car"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></figure>
             <figure id="fm-3" class="fm-can"><img width="1081" height="1080" src="./assets/direcao/motion-can.webp" loading="lazy" decoding="async" alt="Lata branca cercada por um jato de água"></figure>
           </div>
+        </div>
         </div>
         <script>
         (() => {
@@ -308,9 +399,36 @@
             },{threshold:.35});
             observer.observe(shots[0]);
           }
+          const film=box.parentElement;
+          const calm=matchMedia('(prefers-reduced-motion: reduce)');
+          let previous=-1, pending=false;
+          function paint(){
+            pending=false;
+            if(!film.classList.contains('is-long'))return;
+            const rect=film.getBoundingClientRect();
+            const travel=rect.height-box.offsetHeight; if(travel<=0)return;
+            if(rect.bottom<0||rect.top>innerHeight){previous=-1;return}
+            const step=Math.max(0,Math.min(3,Math.floor(4*(82-rect.top)/travel)));
+            if(step!==previous){
+              previous=step;
+              if(current!==step){observer?.disconnect();show(step)}
+              const next=shots[step+1];
+              if(next&&!navigator.connection?.saveData)next.querySelector('img').loading='eager';
+            }
+          }
+          function resize(){
+            film.classList.toggle('is-long',!calm.matches && innerHeight>=690 && !navigator.connection?.saveData);
+            if(box.scrollHeight>box.clientHeight+2)film.classList.remove('is-long');
+            previous=-1;paint();
+          }
+          addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(paint)}},{passive:true});
+          addEventListener('resize',resize);
+          calm.addEventListener('change',resize);
+          document.fonts?.ready.then(resize);
+          resize();
         })();
         </script>
-        <div class="fd-story-head">
+        <div id="serie" tabindex="-1" class="fd-story-head">
           <div><p class="fd-label">Série autoral / Felpdesigner</p><h3>Qual o peso do futuro?</h3></div>
           <div class="fd-arrows">
             <span class="fd-label" aria-live="polite">01 / 06</span>
@@ -464,7 +582,7 @@
         }
         function init() {
           if (ready || !img.naturalWidth || !white.naturalWidth) return;
-          for (const size of [91,72,55,40,27,16]) {
+          for (const size of matchMedia('(max-width:760px)').matches?[86,55,26]:[91,72,55,40,27,16]) {
             rings.push([img, white].map(image => {
               const ring = document.createElement('div');
               ring.setAttribute('aria-hidden','true');
@@ -501,24 +619,24 @@
       <button type="button" aria-label="Movimento automático das imagens" aria-pressed="true">
         <span class="wall-track">
           <span class="wall-set">
-            <img src="./assets/wallpapers/wallpaper-black-necta.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-ffelpdesigner.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-block.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-black-eagle.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-big.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-black-rain.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-black-versus.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-block-black.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-block-try.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-black-01.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-track.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-big-felp.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-00.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-000.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-00-flow.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-01-flow.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
-            <img src="./assets/wallpapers/wallpaper-02-flow.webp" width="918" height="2048" alt="" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-necta.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-ffelpdesigner.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-block.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-eagle.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-big.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-rain.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-versus.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-block-black.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-block-try.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-black-01.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-track.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-big-felp.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-00.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-000.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-00-flow.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-01-flow.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="./assets/wallpapers/wallpaper-02-flow.webp" width="918" height="2048" alt="" loading="lazy" decoding="async" fetchpriority="low">
           </span>
         </span>
       </button>
@@ -530,6 +648,11 @@
       const set = reel.querySelector('.wall-set');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const copy = set.cloneNode(true);
+      new IntersectionObserver(([entry],observer)=>{
+        if(!entry.isIntersecting)return;
+        reel.querySelectorAll('img').forEach(image=>image.loading='eager');
+        observer.disconnect();
+      },{rootMargin:'600px'}).observe(reel);
       copy.setAttribute('aria-hidden','true');
       set.after(copy);
       const mode = () => {
@@ -547,26 +670,54 @@
     })();
     </script>
 
-    <section id="manifesto" class="manifesto manifesto--artwork section-shell">
-      <div class="manifesto-copy reveal">
-        <p class="kicker">Manifesto</p>
-        <h2>Não é só fazer bonito. É construir percepção.</h2>
-        <p>Cada projeto nasce de uma ideia central. A partir dela, desenvolvo uma linguagem capaz de conectar conceito, estética e comunicação — da primeira impressão aos detalhes que fazem uma marca ser reconhecida.</p>
+    <section id="about" class="about section-shell">
+      <div class="about-intro reveal">
+        <p class="kicker">03 / Por trás da Felpdesigner</p>
+        <h2>Oi, sou o Felipe Araújo.</h2>
       </div>
-      <figure class="manifesto-artwork reveal">
-        <a href="./assets/designer-que-constroi.png" target="_blank" rel="noopener"
-          aria-label="Abrir a arte Designer que constrói em tamanho original">
-          <img src="./assets/designer-que-constroi.png" width="2048" height="2048"
-            alt="Cartaz autoral da Felpdesigner: Designer que constrói, com um guindaste e os símbolos da marca."
-            loading="lazy" decoding="async" />
-        </a>
-      </figure>
+      <div class="about-copy reveal">
+        <p class="about-lead">Sou designer e diretor visual. Antes de desenhar, quero saber o que faz alguém escolher o seu negócio.</p>
+        <p>Se você está abrindo uma loja, por exemplo, gosto de pensar em como a mesma ideia vai aparecer na placa, na sacola e no primeiro post. É assim que construo uma identidade que você consegue usar no dia a dia.</p>
+        <p>Na Felpdesigner, exploro essa ideia com uma paleta que vai do preto ao branco, símbolos e movimento.</p>
+      </div>
+    </section>
+    <section class="brand-system section-shell">
+      <div class="palette reveal" aria-label="Paleta visual Felpdesigner">
+        <div style="--swatch:#050505"><span>#050505</span></div>
+        <div style="--swatch:#0D0D0D"><span>#0D0D0D</span></div>
+        <div style="--swatch:#1C1C1C"><span>#1C1C1C</span></div>
+        <div style="--swatch:#555555"><span>#555555</span></div>
+        <div style="--swatch:#9A9A9A"><span>#9A9A9A</span></div>
+        <div class="light-swatch" style="--swatch:#F2F2EF"><span>#F2F2EF</span></div>
+        <div class="light-swatch" style="--swatch:#FFFFFF"><span>#FFFFFF</span></div>
+      </div>
     </section>
 
+    <section class="studio-strip section-shell reveal" aria-label="Felpdesigner em resumo">
+      <div><span>01</span><strong>Conceito</strong><small>Ideia antes do efeito.</small></div>
+      <div><span>02</span><strong>Conjunto</strong><small>Peças que funcionam juntas.</small></div>
+      <div><span>03</span><strong>Impacto</strong><small>Presença sem excesso.</small></div>
+      <div><span>04</span><strong>Movimento</strong><small>Identidade pronta para motion.</small></div>
+    </section>
+    <section id="process" class="section section-shell process-section">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">04 / Processo</p>
+          <h2>Um processo claro, do começo ao fim.</h2>
+        </div>
+        <p>Você entende cada etapa, participa das decisões importantes e acompanha sua marca ganhar forma com intenção.</p>
+      </div>
+      <div class="service-list process-list">
+        <article class="service-row reveal"><span>01</span><h3>Conversa & diagnóstico</h3><p>Entendo seu negócio, seu público e o que você precisa comunicar antes de definir qualquer direção visual.</p></article>
+        <article class="service-row reveal"><span>02</span><h3>Estratégia & conceito</h3><p>Organizamos as ideias e definimos um caminho visual alinhado aos objetivos e à personalidade da marca.</p></article>
+        <article class="service-row reveal"><span>03</span><h3>Criação & desenvolvimento</h3><p>A identidade ganha forma com escolhas visuais consistentes e aplicações pensadas para o seu contexto.</p></article>
+        <article class="service-row reveal"><span>04</span><h3>Entrega & orientação</h3><p>Você recebe os materiais combinados e orientações para aplicar a identidade com mais consistência no dia a dia.</p></article>
+      </div>
+    </section>
     <section id="services" class="section section-shell">
       <div class="section-head reveal">
         <div>
-          <p class="kicker">What I do</p>
+          <p class="kicker">05 / Especialidades</p>
           <h2>Serviços</h2>
         </div>
         <p>Do conceito à aplicação, cada entrega é pensada como parte de um sistema visual consistente.</p>
@@ -581,70 +732,11 @@
         <article class="service-row reveal"><span>06</span><h3>Campanhas & Key Visuals</h3><p>Conceitos visuais adaptáveis para diferentes formatos, mídias e pontos de contato.</p></article>
       </div>
     </section>
-
-    <section id="process" class="section section-shell process-section">
-      <div class="section-head reveal">
-        <div>
-          <p class="kicker">How we work</p>
-          <h2>Um processo claro, do começo ao fim.</h2>
-        </div>
-        <p>Você entende cada etapa, participa das decisões importantes e acompanha sua marca ganhar forma com intenção.</p>
-      </div>
-      <div class="service-list process-list">
-        <article class="service-row reveal"><span>01</span><h3>Conversa & diagnóstico</h3><p>Entendo seu negócio, seu público e o que você precisa comunicar antes de definir qualquer direção visual.</p></article>
-        <article class="service-row reveal"><span>02</span><h3>Estratégia & conceito</h3><p>Organizamos as ideias e definimos um caminho visual alinhado aos objetivos e à personalidade da marca.</p></article>
-        <article class="service-row reveal"><span>03</span><h3>Criação & desenvolvimento</h3><p>A identidade ganha forma com escolhas visuais consistentes e aplicações pensadas para o seu contexto.</p></article>
-        <article class="service-row reveal"><span>04</span><h3>Entrega & orientação</h3><p>Você recebe os materiais combinados e orientações para aplicar a identidade com mais consistência no dia a dia.</p></article>
-      </div>
-    </section>
-
-    <section id="about" class="about section-shell">
-      <div class="about-intro reveal">
-        <p class="kicker">About / Felpdesigner</p>
-        <h2>Visual forte. Mensagem clara. Marca consistente.</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p class="about-lead">Sou Felipe Araújo, designer e diretor visual por trás da Felpdesigner.</p>
-          <p>Meu trabalho parte da construção de conceitos para desenvolver identidades, campanhas e universos visuais com personalidade.</p>
-          <p>Trabalho principalmente com branding, direção de arte, social media, cover art e motion design, buscando transformar cada projeto em um sistema visual coerente — capaz de funcionar tanto em uma peça individual quanto em toda a comunicação de uma marca.</p>
-          <p>A Felpdesigner nasce dessa busca por imagens que não apenas chamem atenção, mas criem percepção, reconhecimento e presença.</p>
-        </div>
-
-        <div class="about-system reveal">
-          <div><span>01</span><strong>Identity</strong><small>Assinatura principal</small></div>
-          <div><span>02</span><strong>Recognition</strong><small>Símbolos complementares</small></div>
-          <div><span>03</span><strong>Atmosphere</strong><small>Padrões, textura e movimento</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="brand-system section-shell">
-      <div class="palette reveal" aria-label="Paleta visual Felpdesigner">
-        <div style="--swatch:#050505"><span>#050505</span></div>
-        <div style="--swatch:#0D0D0D"><span>#0D0D0D</span></div>
-        <div style="--swatch:#1C1C1C"><span>#1C1C1C</span></div>
-        <div style="--swatch:#555555"><span>#555555</span></div>
-        <div style="--swatch:#9A9A9A"><span>#9A9A9A</span></div>
-        <div class="light-swatch" style="--swatch:#F2F2EF"><span>#F2F2EF</span></div>
-        <div class="light-swatch" style="--swatch:#FFFFFF"><span>#FFFFFF</span></div>
-      </div>
-    </section>
-
-    <section class="studio-strip section-shell reveal" aria-label="Felpdesigner em resumo">
-      <div><span>01</span><strong>Concept first</strong><small>Ideia antes do efeito.</small></div>
-      <div><span>02</span><strong>System thinking</strong><small>Peças que funcionam juntas.</small></div>
-      <div><span>03</span><strong>Visual impact</strong><small>Presença sem excesso.</small></div>
-      <div><span>04</span><strong>Built to move</strong><small>Identidade pronta para motion.</small></div>
-    </section>
-
-
     <section id="start-project" class="section-shell project-pathways">
       <div class="pathways-heading reveal">
-        <p class="kicker">Start a project / FD—02</p>
+        <p class="kicker">06 / Começar um projeto</p>
         <h2>Qual é o próximo passo da sua marca?</h2>
-        <p>Escolha o que mais se aproxima do seu momento. A conversa já começa com contexto — sem formulário longo e sem complicação.</p>
+        <p>Escolha uma opção para abrir o WhatsApp com uma mensagem que você pode editar antes de enviar.</p>
       </div>
       <div class="pathways-grid">
         <a class="pathway-card reveal" href="https://wa.me/5548920023095?text=Ol%C3%A1%2C%20Felipe!%20Quero%20conversar%20sobre%20branding%20e%20identidade%20visual%20para%20a%20minha%20marca." target="_blank" rel="noopener">
@@ -675,7 +767,7 @@
     <section id="contact" class="contact section-shell">
       <div class="contact-inner reveal">
         <p class="kicker">Vamos tirar sua ideia do papel?</p>
-        <h2>Sua marca pode dar o próximo passo.</h2>
+        <h2>Sua marca já existe.<br><span>Agora faça ela ser lembrada.</span></h2>
         <p>Me conte um pouco sobre o seu negócio, o que você quer melhorar e onde deseja chegar. Vamos entender juntos qual solução visual faz sentido para sua marca.</p>
         <a class="big-cta" href="https://wa.me/5548920023095?text=Ol%C3%A1%2C%20Felipe!%20Quero%20profissionalizar%20a%20identidade%20visual%20do%20meu%20neg%C3%B3cio.%20Podemos%20conversar%20sobre%20o%20projeto%3F" target="_blank" rel="noopener">Vamos conversar pelo WhatsApp ↗</a>
       </div>
@@ -694,12 +786,129 @@
     </div>
     <div class="footer-meta">
       <span>Independent Creative Studio</span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top">Voltar ao topo ↑</a>
     </div>
   </footer>
 
   <script src="./script.js?v=20261122-1"></script>
-  <script src="./hero-motion.js?v=20261211-1" defer></script>
+  <script>
+(() => {
+  const video = document.querySelector('[data-hero-video]');
+  const soundButton = document.querySelector('[data-video-sound]');
+  const errorMessage = document.querySelector('[data-video-error]');
+  if (!video || !soundButton) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let onScreen = false;
+  let previewAttempted = false;
+  let resumeWhenVisible = false;
+
+  const updateSoundButton = () => {
+    const audible = !video.muted && video.volume > 0;
+    soundButton.textContent = audible ? 'Silenciar som' : 'Ativar som';
+    soundButton.setAttribute('aria-pressed', String(audible));
+  };
+
+  // A rejected autoplay request leaves the native play controls available.
+  const playVideo = () => {
+    const playing = video.play();
+    if (playing) playing.catch(() => {});
+  };
+
+  soundButton.hidden = false;
+  updateSoundButton();
+  video.addEventListener('volumechange', updateSoundButton);
+  soundButton.addEventListener('click', () => {
+    const enableSound = video.muted || video.volume === 0;
+    video.muted = !enableSound;
+    if (enableSound && video.volume === 0) video.volume = 1;
+    updateSoundButton();
+    // Play directly within the visitor's gesture so browsers can allow audio.
+    if (enableSound && video.paused) playVideo();
+  });
+
+  const updatePlayback = () => {
+    const visible = onScreen && !document.hidden;
+    if (!visible) {
+      if (!video.paused) {
+        resumeWhenVisible = true;
+        video.pause();
+      }
+      return;
+    }
+
+    if (reducedMotion.matches || navigator.connection?.saveData) return;
+    if (resumeWhenVisible) {
+      resumeWhenVisible = false;
+      playVideo();
+    } else if (!previewAttempted) {
+      previewAttempted = true;
+      playVideo();
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      updatePlayback();
+    }, { threshold: 0.15 });
+    observer.observe(video);
+    document.addEventListener('visibilitychange', updatePlayback);
+  }
+
+  reducedMotion.addEventListener('change', (event) => {
+    if (event.matches) {
+      resumeWhenVisible = false;
+      video.pause();
+    }
+  });
+
+  const showError = () => {
+    if (errorMessage) errorMessage.hidden = false;
+    soundButton.hidden = true;
+  };
+  video.addEventListener('error', showError);
+  video.querySelector('source')?.addEventListener('error', showError);
+  if (video.error) showError();
+})();
+
+</script>
+<dialog id="zoom-art" aria-label="Arte ampliada"><button type="button" autofocus>Fechar ×</button><img alt=""></dialog>
+<script>
+(()=>{
+ const dialog=document.querySelector('#zoom-art'), large=dialog.querySelector('img');
+ if(dialog.showModal){
+   document.querySelectorAll('.manifesto-artwork a,.fd-story a,.optical-pair a').forEach(link=>{
+     link.addEventListener('click',e=>{
+       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+       e.preventDefault();
+       large.src=link.href;
+       large.alt=link.querySelector('img').alt;
+       dialog.showModal();
+     });
+   });
+   dialog.onclick=()=>dialog.close();
+   dialog.onclose=()=>large.removeAttribute('src');
+ }
+ const calm=matchMedia('(prefers-reduced-motion: reduce)');
+ const hero=document.querySelector('.hero'), poster=document.querySelector('.manifesto'), band=document.querySelector('.ticker');
+ let pending=false;
+ const clamp=v=>Math.min(1,Math.max(0,v));
+ function depth(){
+   pending=false;
+   const h=innerHeight;
+   const y=poster.getBoundingClientRect().top;
+   const p=calm.matches?0:clamp(scrollY/h);
+   hero.style.setProperty('--zoom',1-.09*p);
+   band.style.setProperty('--drift',(-14*p)+'%');
+   poster.style.setProperty('--art',calm.matches?1:.83+.17*clamp((h-y)/(.7*h)));
+ }
+ function queue(){if(!pending){pending=true;requestAnimationFrame(depth)}}
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);calm.addEventListener('change',queue);depth();
+ document.querySelector('.site-header').addEventListener('focusout',e=>{
+   if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setMenuOpen(false);
+ });
+})();
+</script>
 </body>
 </html>
-
