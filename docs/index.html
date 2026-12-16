@@ -99,21 +99,8 @@
   <style>
     #direcao {scroll-margin-top:100px;margin:0 auto clamp(70px,10vw,158px);max-width:1240px}
     #direcao .fd-label {font:500 12px/1.5 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ccc}
-    #direcao .fd-note {color:#bcbcbc;font:400 clamp(14px,1.25vw,17px)/1.6 Inter,sans-serif;margin:8px 0 24px}
-    .fd-pairs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,54px) clamp(12px,2vw,28px)}
-    .fd-pairs figure,.fd-story figure {margin:0;min-width:0}
-    .fd-compare {position:relative;aspect-ratio:1;overflow:hidden;background:#111;isolation:isolate}
-    .fd-compare img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-    .fd-compare img+img {clip-path:inset(0 0 0 var(--split))}
-    .fd-compare input {position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0;z-index:2;touch-action:pan-y}
-    .fd-compare:focus-within {outline:2px solid white;outline-offset:4px}
-    .fd-compare::after {content:"";position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #0008}
-    .fd-compare b {position:absolute;left:clamp(23px,var(--split),calc(100% - 23px));top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#101010eb;color:white;border:1px solid #fffa;font:22px Arial;z-index:1;box-shadow:0 2px 16px #0004}
-    .fd-pairs figcaption,.fd-story-head,.fd-invite {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    .fd-pairs figcaption {padding-top:14px}
-    .fd-pairs strong {font:500 clamp(18px,2vw,26px) 'Space Grotesk',sans-serif;letter-spacing:-.04em}
-    #direcao .fd-links {display:flex;gap:16px;font-size:13px;color:#ccc}
-    #direcao .fd-links a {padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+    .fd-story figure {margin:0;min-width:0}
+    .fd-story-head,.fd-invite {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
     .fd-story-head {margin:clamp(52px,7vw,96px) 0 22px}
     #direcao h3 {margin:8px 0 0;font:500 clamp(28px,4vw,60px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.055em;color:#fff}
     .fd-arrows {display:flex;gap:10px;align-items:center}
@@ -129,7 +116,7 @@
     .fd-invite {margin-top:32px;padding-block:28px;border-block:1px solid #333}
     .fd-invite p {font:500 clamp(22px,3vw,40px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
     #direcao .fd-invite a {padding:17px 23px;background:#f5f5f2;color:#080808;border-radius:50px;font:500 15px Inter,sans-serif}
-    @media(max-width:700px){.fd-pairs{grid-template-columns:1fr}.fd-story{--side:78vw}.fd-invite a{text-align:center;width:100%}}
+    @media(max-width:700px){.fd-story{--side:78vw}.fd-invite a{text-align:center;width:100%}}
     @media(prefers-reduced-motion:reduce){.fd-story img{transition:none!important;transform:none!important}}
   </style>
 </head>
@@ -223,47 +210,6 @@
       </div>
 
       <div id="direcao">
-        <p class="fd-label">Direção de arte / Estudos independentes</p>
-        <h3>Um produto, duas leituras.</h3>
-        <p class="fd-note">Arraste a linha para descobrir como a cor, a luz e o símbolo mudam a percepção de cada produto.</p>
-        <div class="fd-pairs">
-          <figure>
-            <div class="fd-compare" style="--split:64%">
-              <img src="./assets/direcao/estudo-1.svg" width="1080" height="1080" alt="Tênis preto e azul sobre uma superfície espelhada" loading="lazy" decoding="async">
-              <img src="./assets/direcao/air-felp.webp" width="1080" height="1080" alt="Tênis branco com o símbolo Felpdesigner" loading="lazy" decoding="async">
-              <b aria-hidden="true">↔</b>
-              <input type="range" min="0" max="100" value="64" aria-label="Comparar versões de Calçados">
-            </div>
-            <figcaption><strong>Calçados</strong><span class="fd-links"><a href="./assets/direcao/estudo-1.svg" target="_blank" rel="noopener" aria-label="Abrir Calçados em tela cheia, versão Cor">Cor ↗</a><a href="./assets/direcao/air-felp.webp" target="_blank" rel="noopener" aria-label="Abrir Calçados em tela cheia, versão Felp">Felp ↗</a></span></figcaption>
-          </figure>
-          <figure>
-            <div class="fd-compare" style="--split:36%">
-              <img src="./assets/direcao/estudo-3.svg" width="1080" height="1080" alt="Frasco azul de perfume em meio a respingos" loading="lazy" decoding="async">
-              <img src="./assets/direcao/estudo-4.svg" width="1081" height="1080" alt="Frasco prateado com o símbolo Felpdesigner" loading="lazy" decoding="async">
-              <b aria-hidden="true">↔</b>
-              <input type="range" min="0" max="100" value="36" aria-label="Comparar versões de Perfumaria">
-            </div>
-            <figcaption><strong>Perfumaria</strong><span class="fd-links"><a href="./assets/direcao/estudo-3.svg" target="_blank" rel="noopener" aria-label="Abrir Perfumaria em tela cheia, versão Cor">Cor ↗</a><a href="./assets/direcao/estudo-4.svg" target="_blank" rel="noopener" aria-label="Abrir Perfumaria em tela cheia, versão Felp">Felp ↗</a></span></figcaption>
-          </figure>
-          <figure>
-            <div class="fd-compare" style="--split:64%">
-              <img src="./assets/direcao/estudo-5.svg" width="1080" height="1080" alt="SUV preto em um cenário claro" loading="lazy" decoding="async">
-              <img src="./assets/direcao/suv-felp.webp" width="1080" height="1080" alt="SUV branco com o símbolo Felpdesigner na grade" loading="lazy" decoding="async">
-              <b aria-hidden="true">↔</b>
-              <input type="range" min="0" max="100" value="64" aria-label="Comparar versões de Automóveis">
-            </div>
-            <figcaption><strong>Automóveis</strong><span class="fd-links"><a href="./assets/direcao/estudo-5.svg" target="_blank" rel="noopener" aria-label="Abrir Automóveis em tela cheia, versão Cor">Cor ↗</a><a href="./assets/direcao/suv-felp.webp" target="_blank" rel="noopener" aria-label="Abrir Automóveis em tela cheia, versão Felp">Felp ↗</a></span></figcaption>
-          </figure>
-          <figure>
-            <div class="fd-compare" style="--split:36%">
-              <img src="./assets/direcao/estudo-7.svg" width="1080" height="1080" alt="Lata vermelha entre respingos de refrigerante" loading="lazy" decoding="async">
-              <img src="./assets/direcao/cola-felp.webp" width="1081" height="1080" alt="Lata branca com o símbolo Felpdesigner" loading="lazy" decoding="async">
-              <b aria-hidden="true">↔</b>
-              <input type="range" min="0" max="100" value="36" aria-label="Comparar versões de Bebidas">
-            </div>
-            <figcaption><strong>Bebidas</strong><span class="fd-links"><a href="./assets/direcao/estudo-7.svg" target="_blank" rel="noopener" aria-label="Abrir Bebidas em tela cheia, versão Cor">Cor ↗</a><a href="./assets/direcao/cola-felp.webp" target="_blank" rel="noopener" aria-label="Abrir Bebidas em tela cheia, versão Felp">Felp ↗</a></span></figcaption>
-          </figure>
-        </div>
         <div class="fd-story-head">
           <div><p class="fd-label">Série autoral / Felpdesigner</p><h3>Qual o peso do futuro?</h3></div>
           <div class="fd-arrows">
@@ -288,15 +234,6 @@
       (() => {
         const root = document.getElementById('direcao');
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        root.querySelectorAll('.fd-compare').forEach(frame => {
-          const slider = frame.querySelector('input');
-          const update = () => {
-            frame.style.setProperty('--split',slider.value+'%');
-            slider.setAttribute('aria-valuetext',slider.value+'% em cor, '+(100-slider.value)+'% Felpdesigner');
-          };
-          slider.addEventListener('input',update);
-          update();
-        });
         const rail = root.querySelector('.fd-story');
         const items = [...rail.querySelectorAll('figure')];
         const [prev,next] = root.querySelectorAll('.fd-arrows button');
