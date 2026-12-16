@@ -97,6 +97,44 @@
     }
   </style>
   <style>
+    #fd-motion{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:center;border-top:1px solid #454545;padding-top:clamp(24px,4vw,56px);margin-top:42px;color:#fafafa}
+    #fd-motion h3{font-size:clamp(36px,4.7vw,72px);letter-spacing:-.065em;margin:18px 0 36px}
+    #fd-motion button{appearance:none;cursor:pointer;background:none;color:#aaa;border:0;border-top:1px solid #414141;border-radius:0;width:100%;display:flex;align-items:center;gap:16px;font:500 clamp(18px,2vw,30px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.04em;padding:18px 0;text-align:left}
+    #fd-motion button small{font:12px monospace;letter-spacing:0}
+    #fd-motion button[aria-pressed=true],#fd-motion button:hover{color:#fff;border-color:#fff}
+    #fd-motion button[aria-pressed=true]:after{content:'↗';margin-left:auto}
+    #fd-motion button:focus-visible{outline:2px solid white;outline-offset:3px}
+    #fd-motion figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1;isolation:isolate;background:#191919}
+    #fd-motion figure[hidden]{display:none}
+    #fd-motion img{display:block;width:100%;height:100%;object-fit:contain}
+    #fd-motion i{position:absolute;pointer-events:none;opacity:0}
+    .fm-shoe i{width:28%;height:5%;border:2px solid white;border-radius:50%;left:58%;top:72%;box-shadow:0 0 8px #fffa}
+    .fm-glass i{inset:22% 30% 25%;background:linear-gradient(110deg,transparent 35%,#fff 49%,transparent 60%) 100% 0/350% 100%;clip-path:polygon(32% 0,68% 0,68% 28%,97% 29%,97% 99%,3% 99%,3% 29%,32% 28%)}
+    .fm-car i{width:34%;height:23%;left:26%;top:30%;background:radial-gradient(ellipse,#fff 3%,#cceaffaa 12%,transparent 52%),radial-gradient(ellipse 50% 2%,white,transparent);mix-blend-mode:screen}
+    .fm-car i+i{left:70%;width:35%}
+    .fm-can i{left:48%;top:24%;width:1.6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 28% 26%,white 5%,#ffffff22 32%,#2226 56%,white 85%);box-shadow:inset 0 0 0 1px #fff9}
+    @media(prefers-reduced-motion:no-preference){
+      #fd-motion.fm-play img{animation:fm-show .55s ease-out}
+      #fd-motion.fm-play .fm-shoe img{animation:fm-step 1.25s ease-out}
+      .fm-play .fm-shoe i{animation:fm-wave 1s .42s ease-out}
+      .fm-play .fm-shoe i+i{animation-delay:.64s}
+      .fm-play .fm-glass i{animation:fm-shine 2.5s ease-in-out}
+      .fm-play .fm-car i{animation:fm-light 2.4s ease-out}
+      .fm-play .fm-can i{animation:fm-pop 1.65s var(--delay) cubic-bezier(.22,.65,.4,1)}
+    }
+    @keyframes fm-show{from{opacity:.35}}
+    @keyframes fm-step{0%{transform:translateY(-6%) scale(1.14)}36%{transform:translateY(1%) scale(1.03)}55%{transform:translateY(-2%) scale(1.05)}100%{transform:none}}
+    @keyframes fm-wave{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(3.4)}}
+    @keyframes fm-shine{0%{background-position:100% 0;opacity:0}40%,65%{opacity:.94}100%{background-position:0 0;opacity:0}}
+    @keyframes fm-light{0%,18%{opacity:0;transform:scale(.3)}27%{opacity:1;transform:scale(1.4)}45%,76%{opacity:.88;transform:scale(1)}100%{opacity:0}}
+    @keyframes fm-pop{0%{opacity:0}12%,58%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--size))}}
+    @media(max-width:760px){
+      #fd-motion{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+      #fd-motion h3{margin:10px 0 22px;font-size:clamp(30px,8vw,46px)}
+      #fd-motion .fm-select:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:static}
+      #fd-motion button{flex-direction:column;align-items:flex-start;font-size:clamp(13px,3.6vw,19px);gap:6px;padding:10px 0 0}
+      #fd-motion button[aria-pressed=true]:after{display:none}
+    }
     #direcao {scroll-margin-top:100px;margin:0 auto clamp(70px,10vw,158px);max-width:1240px}
     #direcao .fd-label {font:500 12px/1.5 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ccc}
     .fd-story figure {margin:0;min-width:0}
@@ -210,6 +248,68 @@
       </div>
 
       <div id="direcao">
+        <div id="fd-motion" role="region" aria-label="Direção de arte em movimento">
+          <div>
+            <p class="fd-label">Direção de arte / Série 01</p>
+            <h3>Um símbolo.<br>Quatro ritmos.</h3>
+            <div class="fm-select" role="group" aria-label="Escolha uma cena ou selecione de novo para repetir" hidden>
+              <button type="button" aria-pressed="true" aria-controls="fm-0"><small>01</small>Tênis</button>
+              <button type="button" aria-pressed="false" aria-controls="fm-1"><small>02</small>Perfume</button>
+              <button type="button" aria-pressed="false" aria-controls="fm-2"><small>03</small>SUV</button>
+              <button type="button" aria-pressed="false" aria-controls="fm-3"><small>04</small>Lata</button>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <figure id="fm-0" class="fm-shoe"><img width="1080" height="1080" src="./assets/direcao/motion-shoe.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"><i></i><i></i></figure>
+            <figure id="fm-1" class="fm-glass"><img width="1081" height="1080" src="./assets/direcao/motion-glass.svg" loading="lazy" decoding="async" alt="Frasco de perfume prateado entre gotas de água"><i></i></figure>
+            <figure id="fm-2" class="fm-car"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></figure>
+            <figure id="fm-3" class="fm-can"><img width="1081" height="1080" src="./assets/direcao/motion-can.webp" loading="lazy" decoding="async" alt="Lata branca cercada por um jato de água"></figure>
+          </div>
+        </div>
+        <script>
+        (() => {
+          const box = document.getElementById('fd-motion');
+          const shots = [...box.querySelectorAll('figure')];
+          const keys = [...box.querySelectorAll('button')];
+          for(let n=0;n<32;n++){
+            const drop = document.createElement('i');
+            const angle = n*2.4;
+            drop.style.cssText = '--x:'+Math.cos(angle)*2600+'%;--y:'+(Math.sin(angle)*2000-450)+'%;--size:'+(0.5+n%5*.35)+';--delay:'+(n%9)*.045+'s';
+            shots[3].append(drop);
+          }
+          let observer, current=0;
+          function show(index,play=true){
+            current=index;
+            box.classList.remove('fm-play');
+            shots.forEach((shot,i)=>{
+              shot.hidden=i!==index;
+              keys[i].setAttribute('aria-pressed',String(i===index));
+            });
+            if(!play)return;
+            const image=shots[index].querySelector('img');
+            image.loading='eager';
+            const start=()=>{
+              if(current!==index)return;
+              void box.offsetWidth;
+              box.classList.add('fm-play');
+            };
+            if(image.complete)start();
+            else image.addEventListener('load',start,{once:true});
+          }
+          show(0,false);
+          box.querySelector('.fm-select').hidden=false;
+          keys.forEach((key,i)=>key.addEventListener('click',()=>{
+            observer?.disconnect();
+            show(i);
+          }));
+          if('IntersectionObserver' in window){
+            observer=new IntersectionObserver(entries=>{
+              if(entries.some(e=>e.isIntersecting)){observer.disconnect();show(0)}
+            },{threshold:.35});
+            observer.observe(shots[0]);
+          }
+        })();
+        </script>
         <div class="fd-story-head">
           <div><p class="fd-label">Série autoral / Felpdesigner</p><h3>Qual o peso do futuro?</h3></div>
           <div class="fd-arrows">
