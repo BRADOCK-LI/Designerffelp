@@ -277,6 +277,28 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media (forced-colors:active){#fd-motion .fm-liquid{display:none}}
 </style>
+<style>
+.fd-spectrum{position:relative;isolation:isolate;display:flow-root}
+.fd-aura{position:absolute;inset:0 auto -30px 50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(transparent,#000 32%,#000 83%,transparent)}
+.fd-aura>span,#zoom-art.series-zoom::before{
+  position:absolute;inset:-10%;pointer-events:none;
+  background:radial-gradient(ellipse 38% 53% at 18% 63%,var(--glow),transparent 90%),
+    radial-gradient(ellipse 44% 57% at 85% 48%,var(--edge),transparent 88%),
+    linear-gradient(115deg,var(--base) 12%,#060609 54%,var(--base));
+}
+.fd-aura>span{opacity:0;transform:scale(.86) rotate(-6deg);transition:opacity .65s ease,transform 1.15s cubic-bezier(.2,.72,.22,1)}
+.fd-aura>span.lit{opacity:.82;transform:translate(var(--dx,0%),var(--dy,0%)) scale(1.02)}
+.fd-aura::after{content:'';position:absolute;inset:0;background:linear-gradient(#050506 0%,#050506ca 18%,transparent 44%)}
+.fd-spectrum .fd-story-head{ text-shadow:0 1px 7px #000 }
+.fd-spectrum .fd-arrows button:not(:hover){background:#09090bcc}
+#zoom-art.series-zoom[open]{isolation:isolate;overflow:hidden}
+#zoom-art.series-zoom[open]::before{content:'';z-index:-1;opacity:.62;animation:fd-bloom .85s cubic-bezier(.2,.72,.22,1)}
+@keyframes fd-bloom{from{opacity:0;transform:scale(.65) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){
+ .fd-aura>span,.fd-aura>span.lit{transition:none;transform:none}
+ #zoom-art.series-zoom[open]::before{animation:none}
+}
+</style>
 </head>
 <body>
   <header class="site-header" data-header>
@@ -596,6 +618,8 @@ body:has(dialog[open]){overflow:hidden}
           resize();
         })();
         </script>
+        <div class="fd-spectrum">
+        <div class="fd-aura" aria-hidden="true"></div>
         <div id="serie" tabindex="-1" class="fd-story-head">
           <div><p class="fd-label">Série autoral / Felpdesigner</p><h3>Qual o peso do futuro?</h3></div>
           <div class="fd-arrows">
@@ -605,12 +629,13 @@ body:has(dialog[open]){overflow:hidden}
           </div>
         </div>
         <div class="fd-story" tabindex="0" role="region" aria-label="Galeria de arte autoral">
-          <figure><a href="./assets/direcao/futuro.webp" target="_blank" rel="noopener"><img src="./assets/direcao/futuro.webp" width="1080" height="1080" alt="Qual o peso do futuro? Personagem diante do mar revolto" loading="lazy" decoding="async"></a></figure>
-          <figure><a href="./assets/direcao/amanha.webp" target="_blank" rel="noopener"><img src="./assets/direcao/amanha.webp" width="1080" height="1080" alt="Quanto pesa uma ideia capaz de mudar o amanhã? Raios sobre o mar" loading="lazy" decoding="async"></a></figure>
-          <figure><a href="./assets/direcao/concepts.webp" target="_blank" rel="noopener"><img src="./assets/direcao/concepts.webp" width="1080" height="1080" alt="Breaking Concepts em uma embalagem sobre piso metálico" loading="lazy" decoding="async"></a></figure>
-          <figure><a href="./assets/direcao/poster.webp" target="_blank" rel="noopener"><img src="./assets/direcao/poster.webp" width="1080" height="1080" alt="Pôster rosa sobre a evolução do design" loading="lazy" decoding="async"></a></figure>
-          <figure><a href="./assets/direcao/rua.webp" target="_blank" rel="noopener"><img src="./assets/direcao/rua.webp" width="2048" height="2048" alt="Pôster laranja sobre a evolução do design em um abrigo de ônibus" loading="lazy" decoding="async"></a></figure>
-          <figure><a href="./assets/direcao/cidade.webp" target="_blank" rel="noopener"><img src="./assets/direcao/cidade.webp" width="1080" height="1080" alt="Seguimos em direção ao futuro em um ponto de ônibus à noite" loading="lazy" decoding="async"></a></figure>
+          <figure data-palette="#161616 #717171 #dfdfdf"><a href="./assets/direcao/futuro.webp" target="_blank" rel="noopener"><img src="./assets/direcao/futuro.webp" width="1080" height="1080" alt="Qual o peso do futuro? Personagem diante do mar revolto" loading="lazy" decoding="async"></a></figure>
+          <figure data-palette="#030e2a #0b3760 #2ba1b3"><a href="./assets/direcao/amanha.webp" target="_blank" rel="noopener"><img src="./assets/direcao/amanha.webp" width="1080" height="1080" alt="Quanto pesa uma ideia capaz de mudar o amanhã? Raios sobre o mar" loading="lazy" decoding="async"></a></figure>
+          <figure data-palette="#273c4d #0961c1 #a3b1bb"><a href="./assets/direcao/concepts.webp" target="_blank" rel="noopener"><img src="./assets/direcao/concepts.webp" width="1080" height="1080" alt="Breaking Concepts em uma embalagem sobre piso metálico" loading="lazy" decoding="async"></a></figure>
+          <figure data-palette="#2b2638 #e73e93 #c9def0"><a href="./assets/direcao/poster.webp" target="_blank" rel="noopener"><img src="./assets/direcao/poster.webp" width="1080" height="1080" alt="Pôster rosa sobre a evolução do design" loading="lazy" decoding="async"></a></figure>
+          <figure data-palette="#3b3326 #d57128 #d58b55"><a href="./assets/direcao/rua.webp" target="_blank" rel="noopener"><img src="./assets/direcao/rua.webp" width="2048" height="2048" alt="Pôster laranja sobre a evolução do design em um abrigo de ônibus" loading="lazy" decoding="async"></a></figure>
+          <figure data-palette="#05171a #b94060 #205b8c"><a href="./assets/direcao/cidade.webp" target="_blank" rel="noopener"><img src="./assets/direcao/cidade.webp" width="1080" height="1080" alt="Seguimos em direção ao futuro em um ponto de ônibus à noite" loading="lazy" decoding="async"></a></figure>
+        </div>
         </div>
         <div class="fd-invite"><p>Como você quer que sua marca seja vista?</p>
           <a href="https://wa.me/5548920023095?text=Ol%C3%A1%2C%20Felipe!%20Vi%20os%20estudos%20de%20dire%C3%A7%C3%A3o%20de%20arte%20no%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20a%20minha%20marca." target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp ↗</a>
@@ -624,7 +649,42 @@ body:has(dialog[open]){overflow:hidden}
         const items = [...rail.querySelectorAll('figure')];
         const [prev,next] = root.querySelectorAll('.fd-arrows button');
         const count = root.querySelector('.fd-arrows span');
-        let current = -1;
+        const aura=root.querySelector('.fd-aura');
+        const layers=items.map(item=>{
+          const layer=document.createElement('span');
+          const [base,glow,edge]=item.dataset.palette.split(' ');
+          layer.style.setProperty('--base',base);
+          layer.style.setProperty('--glow',glow);
+          layer.style.setProperty('--edge',edge);
+          aura.append(layer);
+          return layer;
+        });
+        let current=-1, preview=-1;
+        function illuminate(index){
+          if(index===preview)return;
+          preview=index;
+          layers.forEach((layer,i)=>layer.classList.toggle('lit',i===index));
+        }
+        function resetAura(){
+          aura.style.removeProperty('--dx');
+          aura.style.removeProperty('--dy');
+          illuminate(current);
+        }
+        items.forEach((item,i)=>{
+          item.addEventListener('pointerenter',event=>{
+            if(event.pointerType==='mouse')illuminate(i);
+          });
+          item.addEventListener('focusin',()=>illuminate(i));
+          item.addEventListener('click',()=>illuminate(i));
+        });
+        rail.addEventListener('pointermove',event=>{
+          if(event.pointerType!=='mouse'||reduced.matches)return;
+          const bounds=rail.getBoundingClientRect();
+          aura.style.setProperty('--dx',((event.clientX-bounds.left)/bounds.width-.5)*12+'%');
+          aura.style.setProperty('--dy',((event.clientY-bounds.top)/bounds.height-.5)*10+'%');
+        },{passive:true});
+        rail.addEventListener('pointerleave',resetAura);
+        rail.addEventListener('focusout',resetAura);
         function sync(){
           const mid = rail.getBoundingClientRect().left + rail.clientWidth/2;
           const distances = items.map(el => {
@@ -634,6 +694,7 @@ body:has(dialog[open]){overflow:hidden}
           const index = distances.indexOf(Math.min(...distances));
           if(current===index)return;
           current=index;
+          resetAura();
           items.forEach((el,i)=>el.classList.toggle('current',i===index));
           count.textContent = String(index+1).padStart(2,'0')+' / 06';
           prev.disabled = index===0;
@@ -1050,6 +1111,12 @@ body:has(dialog[open]){overflow:hidden}
      link.addEventListener('click',e=>{
        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
        e.preventDefault();
+       const palette=link.closest('.fd-story figure')?.dataset.palette;
+       dialog.classList.toggle('series-zoom',Boolean(palette));
+       if(palette){
+         const colors=palette.split(' ');
+         ['--base','--glow','--edge'].forEach((key,i)=>dialog.style.setProperty(key,colors[i]));
+       }
        large.src=link.href;
        large.alt=link.querySelector('img').alt;
        dialog.showModal();
