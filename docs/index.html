@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-KlOXjDXMjx8x43Bk0Y4hv1XvSp/offN/7mqPT36LEKM=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-ggpuVrVOdD/JD2GitH6jOjKBTz9J1c5yF0xLYYB6xQ8=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-49HfWHhppx888EEkoSprgqwsSeUr6ahntFQeWcXPl6s=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-ggpuVrVOdD/JD2GitH6jOjKBTz9J1c5yF0xLYYB6xQ8=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
@@ -311,14 +311,17 @@ body:has(dialog[open]){overflow:hidden}
   #fd-motion .fm-rotor{position:absolute;display:block;inset:9%;transform-origin:center}
   #fd-motion .fm-glass .fm-rotor{inset:12%}
   #fd-motion .fm-glass .fm-rotor i{inset:0 14%}
-  #fd-motion .fm-can .fm-rotor{inset:8%}
+  #fd-motion .fm-can .fm-rotor{inset:6%}
+  #fd-motion .fm-can canvas{display:none;position:absolute;inset:4.232% 0 auto;margin:auto;height:92.448%;width:auto;max-width:100%}
+  #fd-motion .fm-can .turning canvas{display:block}
+  #fd-motion .fm-can .turning img{visibility:hidden}
   #fd-motion :is(.fm-orbit,.fm-drive){display:block;position:absolute;inset:0;pointer-events:none}
   @media (prefers-reduced-motion:no-preference){
     #fd-motion.fm-play .fm-shoe .fm-orbit{animation:fm-circuit 2.65s cubic-bezier(.36,0,.22,1) .48s both}
     #fd-motion.fm-play .fm-shoe .fm-rotor{animation:fm-stride 2.65s ease-in-out .48s both}
     #fd-motion.fm-play .fm-glass .fm-rotor{animation:fm-polish 3.2s ease-in-out both}
     #fd-motion.fm-play .fm-drive{animation:fm-approach 2.4s cubic-bezier(.22,.68,.25,1) both}
-    #fd-motion.fm-play .fm-can .fm-rotor{animation:fm-lift 2.1s ease-in-out both}
+    #fd-motion.fm-play .fm-can .fm-rotor{animation:fm-lift 3.2s ease-in-out both}
   }
   @keyframes fm-circuit{
     from{transform:translateY(-5%) rotate(0turn) translateY(5%) rotate(0turn)}
@@ -340,10 +343,8 @@ body:has(dialog[open]){overflow:hidden}
   }
   @keyframes fm-lift{
     0%,100%{transform:none}
-    11%{transform:translateY(3%) scale(.96) rotate(-5deg)}
-    35%{transform:translateY(-6%) rotate(13deg) scale(.98)}
-    62%{transform:translateY(1%) rotate(-6deg)}
-    82%{transform:translateY(-1.5%) rotate(2deg)}
+    28%{transform:translateY(-2%)}
+    70%{transform:translateY(-1%)}
   }
 </style>
 </head>
@@ -454,7 +455,7 @@ body:has(dialog[open]){overflow:hidden}
             <figure id="fm-0" class="fm-shoe"><span class="fm-orbit"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span></span><i></i><i></i></figure>
             <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="413" height="573" src="./assets/direcao/perfume-360.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
             <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></span></figure>
-            <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="349" height="708" src="./assets/direcao/lata-360.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
+            <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/can-0.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
           </div>
         </div>
         </div>
@@ -604,9 +605,102 @@ body:has(dialog[open]){overflow:hidden}
             };
           })();
           let observer, current=0, revision=0;
+          // Align the eight views on the same cylinder and project the print
+          // continuously between samples, keeping the camera and rims steady.
+          const canSpin=(()=>{
+            const holder=shots[3].querySelector('.fm-rotor');
+            const front=holder.querySelector('img');
+            const surface=document.createElement('canvas');
+            const pen=surface.getContext('2d');
+            if(!pen)return ()=>{};
+            surface.width=560;surface.height=1420;
+            surface.setAttribute('aria-hidden','true');
+            holder.append(surface);
+            const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+            const edges=[[240,783],[236,782],[241,783],[251,773],[238,787],[233,790],[241,783],[250,774]];
+            let frames,print,raf,serial=0;
+            function prepare(){
+              if(frames)return frames;
+              frames=Promise.all(edges.map(async([left,right],i)=>{
+                const img=i?new Image():front;
+                if(i)img.src=front.src.replace('can-0.webp','can-'+i+'.webp');
+                await img.decode();
+                return img;
+              }));
+              return frames;
+            }
+            function extract(){
+              const strip=document.createElement('canvas');
+              strip.width=284;strip.height=264;
+              const c=strip.getContext('2d');
+              c.drawImage(front,370,519,284,264,0,0,284,264);
+              const data=c.getImageData(0,0,284,264);
+              for(let j=0;j<data.data.length;j+=4){
+                data.data[j+3]=(174-data.data[j])*1.65;
+                data.data[j]=data.data[j+1]=data.data[j+2]=12;
+              }
+              c.putImageData(data,0,0);
+              return strip;
+            }
+            function render(views,turn){
+              pen.clearRect(0,0,560,1420);
+              pen.drawImage(front,232,65,560,1420,0,0,560,1420);
+              const step=turn*8, index=Math.floor(step), mix=step-index;
+              pen.save();
+              pen.globalCompositeOperation='source-atop';
+              for(let k=0;k<2;k++){
+                const i=(index+k)%8,[l,r]=edges[i];
+                pen.globalAlpha=k?mix:1;
+                // Sample the unprinted wall below the artwork for a clean surface.
+                pen.drawImage(views[i],l+1,850,r-l-2,485,9,174,542,1130);
+              }
+              pen.globalAlpha=1;
+              const angle=turn*2*Math.PI;
+              const light=pen.createLinearGradient(9,0,551,0);
+              const mid=.5+.36*Math.sin(angle);
+              light.addColorStop(0,'#fff0');
+              light.addColorStop(mid,'rgba(255,255,255,'+(.28*Math.sin(angle/2))+')');
+              light.addColorStop(1,'#fff0');
+              pen.fillStyle=light;pen.fillRect(9,174,542,1130);
+              // Inverse cylindrical projection, one destination column per sample.
+              for(let x=0;x<542;x++){
+                let u=Math.asin((x+.5)/271-1)-angle;
+                if(u < -Math.PI)u+=2*Math.PI;
+                if(Math.abs(u)>.55)continue;
+                const sx=142+271*Math.sin(u);
+                pen.drawImage(print,sx-.5,0,1,264,9+x,454,1,264);
+              }
+              pen.restore();
+            }
+            function stop(){
+              ++serial;cancelAnimationFrame(raf);holder.classList.remove('turning');
+            }
+            reduced.addEventListener('change',stop);
+            return async active=>{
+              stop();
+              if(!active||reduced.matches)return;
+              const id=serial;
+              try{
+                const views=await prepare();
+                if(id!==serial)return;
+                print=print||extract();
+                const start=performance.now();
+                function tick(now){
+                  if(id!==serial)return;
+                  const t=Math.min(1,Math.max(0,(now-start)/3200));
+                  if(t===1){stop();return}
+                  render(views,t-Math.sin(2*Math.PI*t)/(2*Math.PI));
+                  holder.classList.add('turning');
+                  raf=requestAnimationFrame(tick);
+                }
+                raf=requestAnimationFrame(tick);
+              }catch{frames=null;if(id===serial)stop()}
+            };
+          })();
           function show(index,play=true,manual=false){
             const request=++revision;
             current=index;
+            canSpin(false);
             box.classList.remove('fm-play');
             shots.forEach((shot,i)=>{
               shot.hidden=i!==index;
@@ -620,6 +714,7 @@ body:has(dialog[open]){overflow:hidden}
               if(manual)liquid(index);
               void box.offsetWidth;
               box.classList.add('fm-play');
+              if(index===3)canSpin(true);
             };
             if(image.complete)start();
             else image.addEventListener('load',start,{once:true});
