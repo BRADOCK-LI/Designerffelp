@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-49HfWHhppx888EEkoSprgqwsSeUr6ahntFQeWcXPl6s=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-ggpuVrVOdD/JD2GitH6jOjKBTz9J1c5yF0xLYYB6xQ8=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-DoCYQ32jHM0MyNy2rX9UGYjAma1AIV2+ZhsdUn9UbXM=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-ggpuVrVOdD/JD2GitH6jOjKBTz9J1c5yF0xLYYB6xQ8=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
@@ -309,7 +309,10 @@ body:has(dialog[open]){overflow:hidden}
   /* Figures stay in flow so all scenes share the same square stage. */
   #fd-motion :is(.fm-shoe,.fm-glass,.fm-can){background:transparent}
   #fd-motion .fm-rotor{position:absolute;display:block;inset:9%;transform-origin:center}
-  #fd-motion .fm-glass .fm-rotor{inset:12%}
+  #fd-motion .fm-glass .fm-rotor{inset:7.5%}
+  #fd-motion .fm-glass canvas{display:none;position:absolute;inset:0;margin:auto;width:auto;height:100%}
+  #fd-motion .fm-glass .turning canvas{display:block}
+  #fd-motion .fm-glass .turning :is(img,i){visibility:hidden}
   #fd-motion .fm-glass .fm-rotor i{inset:0 14%}
   #fd-motion .fm-can .fm-rotor{inset:6%}
   #fd-motion .fm-can canvas{display:none;position:absolute;inset:4.232% 0 auto;margin:auto;height:92.448%;width:auto;max-width:100%}
@@ -453,7 +456,7 @@ body:has(dialog[open]){overflow:hidden}
           </div>
           <div aria-live="polite">
             <figure id="fm-0" class="fm-shoe"><span class="fm-orbit"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span></span><i></i><i></i></figure>
-            <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="413" height="573" src="./assets/direcao/perfume-360.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
+            <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/perfume-0.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
             <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></span></figure>
             <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/can-0.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
           </div>
@@ -697,10 +700,99 @@ body:has(dialog[open]){overflow:hidden}
               }catch{frames=null;if(id===serial)stop()}
             };
           })();
+          // Orthographic turntable. Project adjacent faces separately to keep
+          // the glass corners aligned and the silver cap on a fixed axis.
+          const perfumeSpin=(()=>{
+            const holder=shots[1].querySelector('.fm-rotor');
+            const front=holder.querySelector('img');
+            const surface=document.createElement('canvas');
+            const ctx=surface.getContext('2d');
+            if(!ctx)return ()=>{};
+            surface.width=1080;surface.height=1536;
+            surface.setAttribute('aria-hidden','true');
+            holder.insertBefore(surface,holder.querySelector('i'));
+            const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+            let frames,raf,serial=0;
+            function prepare(){
+              if(!frames)frames=Promise.all(Array.from({length:8},async(_,i)=>{
+                const img=i?new Image():front;
+                if(i)img.src=front.src.replace('perfume-0.webp','perfume-'+i+'.webp');
+                await img.decode();
+                return img;
+              }));
+              return frames;
+            }
+            // Source rectangles for the four elevations and their corner views.
+            const panels=[[36,478,952,974],[344,470,338,998],[18,475,988,993],[370,475,285,990]];
+            const corners=[
+              [[70,493,708,924],[778,494,158,920]],
+              [[35,494,177,936],[212,493,777,940]],
+              [[68,492,719,926],[787,494,170,922]],
+              [[73,469,145,935],[218,467,729,943]]
+            ];
+            function render(views,turn){
+              const phase=turn*4, quadrant=Math.floor(phase)%4;
+              const theta=(phase-Math.floor(phase))*Math.PI/2;
+              const wide=quadrant%2===0;
+              const left=(wide?952:350)*Math.cos(theta);
+              const right=(wide?350:952)*Math.sin(theta);
+              const x=(1080-left-right)/2;
+              const blend=Math.sin(2*theta)**4;
+              ctx.clearRect(0,0,1080,1536);
+              ctx.drawImage(views[0],300,72,424,409,328,72,424,409);
+              function panel(side,start,width){
+                if(width<.5)return;
+                const face=(quadrant+side)%4;
+                ctx.drawImage(views[face*2],...panels[face],start,478,width,974);
+                if(blend>.001){
+                  ctx.globalAlpha=blend;
+                  ctx.drawImage(views[quadrant*2+1],...corners[quadrant][side],start,478,width,974);
+                  ctx.globalAlpha=1;
+                }
+              }
+              panel(0,x,left+.45);
+              panel(1,x+left-.45,right+.45);
+              ctx.save();
+              ctx.globalCompositeOperation='source-atop';
+              const center=540+Math.sin(turn*Math.PI*4)*470;
+              const shine=ctx.createLinearGradient(center-120,0,center+120,0);
+              shine.addColorStop(0,'#fff0');
+              shine.addColorStop(.5,'#ffffff65');
+              shine.addColorStop(1,'#fff0');
+              ctx.globalAlpha=Math.sin(Math.PI*turn);
+              ctx.fillStyle=shine;
+              ctx.fillRect(0,0,1080,1536);
+              ctx.restore();
+            }
+            function stop(){
+              ++serial;cancelAnimationFrame(raf);holder.classList.remove('turning');
+            }
+            reduced.addEventListener('change',stop);
+            return async active=>{
+              stop();
+              if(!active||reduced.matches)return;
+              const id=serial;
+              try{
+                const views=await prepare();
+                if(id!==serial)return;
+                const start=performance.now();
+                function tick(now){
+                  if(id!==serial)return;
+                  const t=Math.max(0,(now-start)/3200);
+                  if(t>=1){stop();return}
+                  render(views,t-.72*Math.sin(2*Math.PI*t)/(2*Math.PI));
+                  holder.classList.add('turning');
+                  raf=requestAnimationFrame(tick);
+                }
+                raf=requestAnimationFrame(tick);
+              }catch{frames=null;if(id===serial)stop()}
+            };
+          })();
           function show(index,play=true,manual=false){
             const request=++revision;
             current=index;
             canSpin(false);
+            perfumeSpin(false);
             box.classList.remove('fm-play');
             shots.forEach((shot,i)=>{
               shot.hidden=i!==index;
@@ -715,6 +807,7 @@ body:has(dialog[open]){overflow:hidden}
               void box.offsetWidth;
               box.classList.add('fm-play');
               if(index===3)canSpin(true);
+              if(index===1)perfumeSpin(true);
             };
             if(image.complete)start();
             else image.addEventListener('load',start,{once:true});
