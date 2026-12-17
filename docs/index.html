@@ -306,49 +306,44 @@ body:has(dialog[open]){overflow:hidden}
 }
 </style>
 <style>
-  /* Product orbit: the two opposite rotations keep the artwork upright. */
-  #fd-motion :is(.fm-shoe,.fm-glass,.fm-can){
-    --period:3.2s;--radius:5%;
-    background:transparent;
-  }
-  #fd-motion .fm-glass{--period:4s;--radius:3.5%;--radius:5.5%;position:absolute;pointer-events:none;left:50%;top:var(--floor);
-    width:var(--span);height:9%;translate:-50% -50%;
-    background:radial-gradient(ellipse,#000d,transparent 70%);
-  }
+  /* Figures stay in flow so all scenes share the same square stage. */
+  #fd-motion :is(.fm-shoe,.fm-glass,.fm-can){background:transparent}
   #fd-motion .fm-rotor{position:absolute;display:block;inset:9%;transform-origin:center}
-  #fd-motion .fm-glass .fm-rotor{inset:16%}
+  #fd-motion .fm-glass .fm-rotor{inset:12%}
   #fd-motion .fm-glass .fm-rotor i{inset:0 14%}
   #fd-motion .fm-can .fm-rotor{inset:8%}
-  .fm-orbit{display:block;position:absolute;inset:0;pointer-events:none}
+  #fd-motion :is(.fm-orbit,.fm-drive){display:block;position:absolute;inset:0;pointer-events:none}
   @media (prefers-reduced-motion:no-preference){
-    #fd-motion.fm-play .fm-orbit{animation:fm-circuit var(--period) cubic-bezier(.36,0,.22,1) .45s both}
-    #fd-motion.fm-play .fm-rotor{animation:var(--pose) var(--period) ease-in-out .45s both}
-    .fm-shoe{--pose:fm-stride}
-    .fm-glass{--pose:fm-polish}
-    .fm-can{--pose:fm-lift}
+    #fd-motion.fm-play .fm-shoe .fm-orbit{animation:fm-circuit 2.65s cubic-bezier(.36,0,.22,1) .48s both}
+    #fd-motion.fm-play .fm-shoe .fm-rotor{animation:fm-stride 2.65s ease-in-out .48s both}
+    #fd-motion.fm-play .fm-glass .fm-rotor{animation:fm-polish 3.2s ease-in-out both}
+    #fd-motion.fm-play .fm-drive{animation:fm-approach 2.4s cubic-bezier(.22,.68,.25,1) both}
+    #fd-motion.fm-play .fm-can .fm-rotor{animation:fm-lift 2.1s ease-in-out both}
   }
   @keyframes fm-circuit{
-    from{transform:translateY(calc(-1 * var(--radius))) rotate(0turn) translateY(var(--radius)) rotate(0turn)}
-    to{transform:translateY(calc(-1 * var(--radius))) rotate(1turn) translateY(var(--radius)) rotate(-1turn)}
+    from{transform:translateY(-5%) rotate(0turn) translateY(5%) rotate(0turn)}
+    to{transform:translateY(-5%) rotate(1turn) translateY(5%) rotate(-1turn)}
   }
   @keyframes fm-stride{
     0%,100%{transform:none}
-    25%{transform:perspective(1050px) rotateY(-18deg) rotateZ(9deg) scale(.94)}
-    51%{transform:perspective(1050px) rotateY(13deg) rotateZ(12deg) scale(.98)}
-    78%{transform:perspective(1050px) rotateY(8deg) rotateZ(-4deg) scale(1.035)}
+    32%{transform:perspective(1050px) rotateY(-18deg) rotateZ(12deg) scale(.94)}
+    67%{transform:perspective(1050px) rotateY(12deg) rotateZ(-6deg) scale(1.02)}
   }
   @keyframes fm-polish{
     0%,100%{transform:none}
-    29%{transform:perspective(2000px) rotateY(-10deg) rotateX(4deg) scale(.94)}
-    61%{transform:perspective(2000px) rotateY(8deg) rotateX(-3deg) scale(.99)}
-    83%{transform:perspective(2000px) rotateY(4deg) scale(1.025)}
+    40%{transform:translateY(-3%) scale(1.045)}
+    72%{transform:translateY(-1.3%) scale(1.013)}
+  }
+  @keyframes fm-approach{
+    0%,100%{transform:none}
+    47%{transform:scale(1.075) translateY(1%)}
   }
   @keyframes fm-lift{
     0%,100%{transform:none}
-    25%{transform:rotate(-13deg) scale(.92)}
-    52%{transform:rotate(8deg) scale(.91)}
-    76%{transform:rotate(12deg) scale(1.01)}
-    91%{transform:rotate(-2deg)}
+    11%{transform:translateY(3%) scale(.96) rotate(-5deg)}
+    35%{transform:translateY(-6%) rotate(13deg) scale(.98)}
+    62%{transform:translateY(1%) rotate(-6deg)}
+    82%{transform:translateY(-1.5%) rotate(2deg)}
   }
 </style>
 </head>
@@ -458,7 +453,7 @@ body:has(dialog[open]){overflow:hidden}
           <div aria-live="polite">
             <figure id="fm-0" class="fm-shoe"><span class="fm-orbit"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span></span><i></i><i></i></figure>
             <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="413" height="573" src="./assets/direcao/perfume-360.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
-            <figure id="fm-2" class="fm-car"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></figure>
+            <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></span></figure>
             <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="349" height="708" src="./assets/direcao/lata-360.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
           </div>
         </div>
