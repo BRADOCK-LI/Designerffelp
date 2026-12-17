@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-KlOXjDXMjx8x43Bk0Y4hv1XvSp/offN/7mqPT36LEKM=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-ggpuVrVOdD/JD2GitH6jOjKBTz9J1c5yF0xLYYB6xQ8=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
   <meta name="theme-color" content="#000000" />
@@ -9,9 +12,12 @@
   <meta property="og:description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
   <title>Felpdesigner | Branding e Identidade Visual para Negócios</title>
   <link rel="preload" as="image" href="./assets/elemento-projeto001-poster.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'DM Mono';font-weight:400;font-display:swap;src:url('./assets/fonts/dm-mono-400.woff2') format('woff2')}
+@font-face{font-family:'DM Mono';font-weight:500;font-display:swap;src:url('./assets/fonts/dm-mono-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url('./assets/fonts/inter.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url('./assets/fonts/space-grotesk.woff2') format('woff2')}
+</style>
   <style>
     #cartoes {max-width:min(760px,82svh);margin:clamp(48px,6vw,96px) auto;scroll-margin-top:104px}
     #cartoes figcaption {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;font:12px 'DM Mono',monospace;color:#ddd}
@@ -1014,10 +1020,11 @@ body:has(dialog[open]){overflow:hidden}
       <span>FELPDESIGNER © <span id="year"></span></span>
     </div>
     <div class="footer-meta">
-      <span>Independent Creative Studio</span>
+      <a href="./privacidade.html">Privacidade e direitos autorais</a>
       <a href="#top">Voltar ao topo ↑</a>
     </div>
   </footer>
+  <p style="width:min(89%,1460px);max-width:none;margin:0 auto 32px;font-size:13px">As obras autorais de Felipe Araújo são protegidas por direitos autorais. Para reproduzi-las, solicite autorização, salvo nos casos permitidos por lei.</p>
 
   <script src="./script.js?v=20261122-1"></script>
   <script>
