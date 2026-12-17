@@ -306,17 +306,66 @@ body:has(dialog[open]){overflow:hidden}
 }
 </style>
 <style>
-  /* Separate rotation from the existing image and particle animations. */
-  #fd-motion .fm-rotor{position:absolute;display:block;inset:8%;transform-origin:center}
-  #fd-motion .fm-glass .fm-rotor{inset:11%}
-  #fd-motion .fm-glass .fm-rotor i{inset:0 14%}
-  #fd-motion .fm-can .fm-rotor{inset:7%}
-  @media (prefers-reduced-motion:no-preference){
-    #fd-motion.fm-play .fm-rotor{animation:fm-turn 2.6s cubic-bezier(.42,0,.2,1) .35s both}
-    #fd-motion.fm-play .fm-shoe .fm-rotor{animation-delay:1.1s}
-    #fd-motion.fm-play .fm-can .fm-rotor{animation-delay:.65s}
+  /* Product orbit: the two opposite rotations keep the artwork upright. */
+  #fd-motion :is(.fm-shoe,.fm-glass,.fm-can){
+    --period:3.2s;--radius:5%;--floor:83%;--span:62%;
+    background:radial-gradient(ellipse at 50% 44%,#444549 0%,#202124 47%,#0b0b0c 87%);
   }
-  @keyframes fm-turn{from{transform:rotate(0turn)}to{transform:rotate(1turn)}}
+  #fd-motion .fm-glass{--period:4s;--radius:3.5%;--floor:88%;--span:54%}
+  #fd-motion .fm-can{--period:2.95s;--radius:5.5%;--floor:89%;--span:40%}
+  #fd-motion :is(.fm-shoe,.fm-glass,.fm-can)::before{
+    content:"";position:absolute;pointer-events:none;left:50%;top:var(--floor);
+    width:var(--span);height:9%;translate:-50% -50%;
+    background:radial-gradient(ellipse,#000d,transparent 70%);
+  }
+  #fd-motion .fm-rotor{position:absolute;display:block;inset:9%;transform-origin:center}
+  #fd-motion .fm-glass .fm-rotor{inset:12%}
+  #fd-motion .fm-glass .fm-rotor i{inset:0 14%}
+  #fd-motion .fm-can .fm-rotor{inset:8%}
+  .fm-orbit{display:block;position:absolute;inset:0;pointer-events:none}
+  @media (prefers-reduced-motion:no-preference){
+    #fd-motion.fm-play .fm-orbit{animation:fm-circuit var(--period) cubic-bezier(.36,0,.22,1) .45s both}
+    #fd-motion.fm-play .fm-orbit::before{
+      content:"";position:absolute;inset:0;opacity:0;
+      background:radial-gradient(ellipse at 50% 46%,#ffffff36,transparent 64%);
+      animation:fm-halo var(--period) ease-in-out .45s;
+    }
+    #fd-motion.fm-play .fm-rotor{animation:var(--pose) var(--period) ease-in-out .45s both}
+    .fm-shoe{--pose:fm-stride}
+    .fm-glass{--pose:fm-polish}
+    .fm-can{--pose:fm-lift}
+    #fd-motion.fm-play :is(.fm-shoe,.fm-glass,.fm-can)::before{animation:fm-ground var(--period) ease-in-out .45s}
+  }
+  @keyframes fm-circuit{
+    from{transform:translateY(calc(-1 * var(--radius))) rotate(0turn) translateY(var(--radius)) rotate(0turn)}
+    to{transform:translateY(calc(-1 * var(--radius))) rotate(1turn) translateY(var(--radius)) rotate(-1turn)}
+  }
+  @keyframes fm-stride{
+    0%,100%{transform:none}
+    25%{transform:perspective(1050px) rotateY(-18deg) rotateZ(9deg) scale(.94)}
+    51%{transform:perspective(1050px) rotateY(13deg) rotateZ(12deg) scale(.98)}
+    78%{transform:perspective(1050px) rotateY(8deg) rotateZ(-4deg) scale(1.035)}
+  }
+  @keyframes fm-polish{
+    0%,100%{transform:none}
+    29%{transform:perspective(1300px) rotateY(-22deg) rotateX(4deg) scale(.94)}
+    61%{transform:perspective(1300px) rotateY(16deg) rotateX(-3deg) scale(.99)}
+    83%{transform:perspective(1300px) rotateY(4deg) scale(1.025)}
+  }
+  @keyframes fm-lift{
+    0%,100%{transform:none}
+    25%{transform:rotate(-13deg) scale(.92)}
+    52%{transform:rotate(8deg) scale(.91)}
+    76%{transform:rotate(12deg) scale(1.01)}
+    91%{transform:rotate(-2deg)}
+  }
+  @keyframes fm-ground{
+    0%,100%{opacity:1;transform:none}
+    27%{opacity:.48;transform:translateX(-9%) scale(.79)}
+    50%{opacity:.28;transform:scale(.68)}
+    76%{opacity:.64;transform:translateX(7%) scale(.88)}
+  }
+  @keyframes fm-halo{0%,100%{opacity:0}42%{opacity:1}}
 </style>
 </head>
 <body>
@@ -423,10 +472,10 @@ body:has(dialog[open]){overflow:hidden}
             <a href="#serie" class="exit-film">Pular para a galeria ↓</a>
           </div>
           <div aria-live="polite">
-            <figure id="fm-0" class="fm-shoe"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span><i></i><i></i></figure>
-            <figure id="fm-1" class="fm-glass"><span class="fm-rotor"><img width="413" height="573" src="./assets/direcao/perfume-360.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></figure>
+            <figure id="fm-0" class="fm-shoe"><span class="fm-orbit"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span></span><i></i><i></i></figure>
+            <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="413" height="573" src="./assets/direcao/perfume-360.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
             <figure id="fm-2" class="fm-car"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></figure>
-            <figure id="fm-3" class="fm-can"><span class="fm-rotor"><img width="349" height="708" src="./assets/direcao/lata-360.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></figure>
+            <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="349" height="708" src="./assets/direcao/lata-360.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
           </div>
         </div>
         </div>
