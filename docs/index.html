@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-tTUs6UfvNS2l47rZELIDr4ycKb8nSSarBfHA8jJk8ms=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-00ig6lfqBCU4Ht+dx/Xgz78KjiPn5naL8WbV4jaugKY=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
@@ -362,6 +362,12 @@ body:has(dialog[open]){overflow:hidden}
   #work .client-art small{font-size:14px;opacity:.78}
   @media(max-width:680px){#work .client-art{grid-template-columns:1fr;gap:36px}}
 </style>
+<style>
+  #fd-motion .fm-shoe canvas{inset:-4.76%;width:109.52%;height:109.52%;max-width:none}
+  #fd-motion .shoe-control{position:absolute;z-index:4;bottom:6px;left:50%;transform:translateX(-50%);width:auto;min-height:40px;padding:0 16px;align-items:center;justify-content:center;white-space:nowrap;font:500 13px/1.2 sans-serif;letter-spacing:0;color:white;background:#111e;border:1px solid #666;border-radius:25px}
+  #fd-motion .shoe-control[hidden]{display:none}
+  #fd-motion .shoe-control:hover{border-color:white}
+</style>
 </head>
 <body>
   <header class="site-header" data-header>
@@ -714,44 +720,54 @@ body:has(dialog[open]){overflow:hidden}
           })();
           // Orthographic turntable. Project adjacent faces separately to keep
           // the glass corners aligned and the silver cap on a fixed axis.
-          // One original profile and seven views in a single strip.
+          // Eight equally spaced views, one download. Keep the selected angle on pause.
           const shoeSpin=(()=>{
-            const holder=shots[0].querySelector('.fm-rotor');
+            const shot=shots[0], holder=shot.querySelector('.fm-rotor');
             const canvas=document.createElement('canvas');
-            canvas.width=420;canvas.height=324;
-            canvas.setAttribute('aria-hidden','true');
             const ctx=canvas.getContext('2d');
             if(!ctx)return ()=>{};
+            canvas.width=canvas.height=460;
+            canvas.setAttribute('aria-hidden','true');
             holder.append(canvas);
+            const toggle=document.createElement('button');
+            toggle.type='button';
+            toggle.className='shoe-control';
+            toggle.hidden=true;
+            shot.append(toggle);
             const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-            let strip, animation, generation=0;
-            return async play=>{
-              const token=++generation;
-              cancelAnimationFrame(animation);
-              holder.classList.remove('turning');
-              if(!play||reduced.matches)return;
+            let paused=reduced.matches, active=false, visible=!('IntersectionObserver' in window);
+            let strip,ready=false,timer,frame=0;
+            function draw(){
+              ctx.clearRect(0,0,460,460);
+              ctx.drawImage(strip,460*frame,0,460,460,0,0,460,460);
+              canvas.dataset.angle=String(45*frame);
+              holder.classList.add('turning');
+            }
+            function sync(){
+              clearInterval(timer);
+              toggle.textContent=paused?'Girar 360°':'Pausar giro';
+              if(!active||!visible||document.hidden)return;
               if(!strip){
                 strip=new Image();
-                strip.src='./assets/direcao/turn/shoe.webp';
+                strip.onload=()=>{
+                  ready=true;
+                  toggle.hidden=false;
+                  sync();
+                };
+                strip.onerror=()=>{strip=null};
+                strip.src='./assets/direcao/turn/tenis-loop.webp';
               }
-              try{await strip.decode()}catch{if(token===generation)strip=null;return}
-              if(token!==generation)return;
-              const start=performance.now();
-              let previous=0;
-              function tick(now){
-                if(token!==generation)return;
-                const frame=Math.min(8,Math.round((now-start)/240));
-                if(frame===8||reduced.matches){holder.classList.remove('turning');return}
-                if(frame!==previous){
-                  previous=frame;
-                  ctx.clearRect(0,0,420,324);
-                  ctx.drawImage(strip,(frame-1)*420,0,420,324,0,0,420,324);
-                  holder.classList.add('turning');
-                }
-                animation=requestAnimationFrame(tick);
-              }
-              animation=requestAnimationFrame(tick);
-            };
+              if(!ready)return;
+              draw();
+              if(!paused)timer=setInterval(()=>{frame=(frame+1)%8;draw()},230);
+            }
+            toggle.addEventListener('click',()=>{paused=!paused;sync()});
+            reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
+            document.addEventListener('visibilitychange',sync);
+            if('IntersectionObserver' in window){
+              new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(shot);
+            }
+            return play=>{active=play;sync()};
           })();
           const perfumeSpin=(()=>{
             const holder=shots[1].querySelector('.fm-rotor');
@@ -866,6 +882,7 @@ body:has(dialog[open]){overflow:hidden}
             else image.addEventListener('load',start,{once:true});
           }
           show(0,false);
+          shoeSpin(true);
           box.querySelector('.fm-select').hidden=false;
           keys.forEach((key,i)=>key.addEventListener('click',()=>{
             observer?.disconnect();
