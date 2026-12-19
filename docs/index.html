@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-00ig6lfqBCU4Ht+dx/Xgz78KjiPn5naL8WbV4jaugKY=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-qbq/wUSuGGJxZ7d2mG65xO6z4napgsgY5BMCC6N6b1o=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
@@ -352,6 +352,10 @@ body:has(dialog[open]){overflow:hidden}
 </style>
 <style>
   #fd-motion.fm-play .fm-shoe :is(.fm-orbit,.fm-rotor,img,i){animation:none}
+  #fd-motion .fm-drive canvas{display:none;width:100%;height:100%;object-fit:contain}
+  #fd-motion .fm-drive.turning canvas{display:block}
+  #fd-motion .fm-drive.turning :is(img,i){display:none}
+  #fd-motion.fm-play .fm-drive.turning{animation:none}
   #fd-motion .fm-shoe canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
   #fd-motion .fm-shoe .turning canvas{visibility:visible}
   #fd-motion .fm-shoe .turning img{visibility:hidden}
@@ -475,7 +479,7 @@ body:has(dialog[open]){overflow:hidden}
           <div aria-live="polite">
             <figure id="fm-0" class="fm-shoe"><span class="fm-orbit"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span></span><i></i><i></i></figure>
             <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/perfume-0.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
-            <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco com o símbolo Felpdesigner na grade frontal"><i></i><i></i></span></figure>
+            <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco em oito vistas de 45 graus"><i></i><i></i></span></figure>
             <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/can-0.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
           </div>
         </div>
@@ -721,12 +725,12 @@ body:has(dialog[open]){overflow:hidden}
           // Orthographic turntable. Project adjacent faces separately to keep
           // the glass corners aligned and the silver cap on a fixed axis.
           // Eight equally spaced views, one download. Keep the selected angle on pause.
-          const shoeSpin=(()=>{
-            const shot=shots[0], holder=shot.querySelector('.fm-rotor');
+          function productSpin(shot, selector, src, w, h, delay, frame=0){
+            const holder=shot.querySelector(selector);
             const canvas=document.createElement('canvas');
             const ctx=canvas.getContext('2d');
             if(!ctx)return ()=>{};
-            canvas.width=canvas.height=460;
+            canvas.width=w; canvas.height=h;
             canvas.setAttribute('aria-hidden','true');
             holder.append(canvas);
             const toggle=document.createElement('button');
@@ -736,10 +740,10 @@ body:has(dialog[open]){overflow:hidden}
             shot.append(toggle);
             const reduced=matchMedia('(prefers-reduced-motion: reduce)');
             let paused=reduced.matches, active=false, visible=!('IntersectionObserver' in window);
-            let strip,ready=false,timer,frame=0;
+            let strip,ready=false,timer;
             function draw(){
-              ctx.clearRect(0,0,460,460);
-              ctx.drawImage(strip,460*frame,0,460,460,0,0,460,460);
+              ctx.clearRect(0,0,w,h);
+              ctx.drawImage(strip,w*frame,0,w,h,0,0,w,h);
               canvas.dataset.angle=String(45*frame);
               holder.classList.add('turning');
             }
@@ -755,11 +759,11 @@ body:has(dialog[open]){overflow:hidden}
                   sync();
                 };
                 strip.onerror=()=>{strip=null};
-                strip.src='./assets/direcao/turn/tenis-loop.webp';
+                strip.src=src;
               }
               if(!ready)return;
               draw();
-              if(!paused)timer=setInterval(()=>{frame=(frame+1)%8;draw()},230);
+              if(!paused)timer=setInterval(()=>{frame=(frame+1)%8;draw()},delay);
             }
             toggle.addEventListener('click',()=>{paused=!paused;sync()});
             reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
@@ -768,7 +772,9 @@ body:has(dialog[open]){overflow:hidden}
               new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(shot);
             }
             return play=>{active=play;sync()};
-          })();
+          }
+          const shoeSpin=productSpin(shots[0],'.fm-rotor','./assets/direcao/turn/tenis-loop.webp',460,460,230);
+          const carSpin=productSpin(shots[2],'.fm-drive','./assets/direcao/turn/suv-loop.webp',720,405,420,1);
           const perfumeSpin=(()=>{
             const holder=shots[1].querySelector('.fm-rotor');
             const front=holder.querySelector('img');
@@ -859,6 +865,7 @@ body:has(dialog[open]){overflow:hidden}
             const request=++revision;
             current=index;
             shoeSpin(false);
+            carSpin(false);
             canSpin(false);
             perfumeSpin(false);
             box.classList.remove('fm-play');
@@ -875,10 +882,11 @@ body:has(dialog[open]){overflow:hidden}
               void box.offsetWidth;
               box.classList.add('fm-play');
               if(index===0)shoeSpin(true);
+              if(index===2)carSpin(true);
               if(index===3)canSpin(true);
               if(index===1)perfumeSpin(true);
             };
-            if(image.complete)start();
+            if(index===2||image.complete)start();
             else image.addEventListener('load',start,{once:true});
           }
           show(0,false);
