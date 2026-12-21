@@ -90,7 +90,7 @@
       .fm-play .fm-shoe i{animation:fm-wave 1s .42s ease-out}
       .fm-play .fm-shoe i+i{animation-delay:.64s}
       .fm-play .fm-glass i{animation:fm-shine 2.5s ease-in-out}
-      .fm-play .fm-car i{animation:fm-light 2.4s ease-out}
+      .fm-play .fm-car i{animation:fm-light 2.4s ease-out infinite}
       .fm-play .fm-can i{animation:fm-pop 1.65s var(--delay) cubic-bezier(.22,.65,.4,1)}
     }
     @keyframes fm-show{from{opacity:.35}}
@@ -354,7 +354,7 @@ body:has(dialog[open]){overflow:hidden}
   #fd-motion.fm-play .fm-shoe :is(.fm-orbit,.fm-rotor,img,i){animation:none}
   #fd-motion .fm-drive canvas{display:none;width:100%;height:100%;object-fit:contain}
   #fd-motion .fm-drive.turning canvas{display:block}
-  #fd-motion .fm-drive.turning :is(img,i){display:none}
+  #fd-motion .fm-drive.turning img{display:none}
   #fd-motion.fm-play .fm-drive.turning{animation:none}
   #fd-motion .fm-shoe canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
   #fd-motion .fm-shoe .turning canvas{visibility:visible}
@@ -759,7 +759,8 @@ body:has(dialog[open]){overflow:hidden}
             if(!ctx)return ()=>{};
             canvas.width=w; canvas.height=h;
             canvas.setAttribute('aria-hidden','true');
-            holder.append(canvas);
+            const lightOverlay=holder.querySelector('i');
+            if(lightOverlay)holder.insertBefore(canvas,lightOverlay);else holder.append(canvas);
             const toggle=document.createElement('button');
             toggle.type='button';
             toggle.className='shoe-control';
@@ -778,10 +779,17 @@ body:has(dialog[open]){overflow:hidden}
             shot.append(controls);
             const reduced=matchMedia('(prefers-reduced-motion: reduce)');
             let paused=reduced.matches, active=false, visible=!('IntersectionObserver' in window);
-            let strip,ready=false,timer;
+            let strip,frames=null,loading=false,ready=false,timer;
             function draw(){
               ctx.clearRect(0,0,w,h);
-              ctx.drawImage(strip,w*frame,0,w,h,0,0,w,h);
+              if(frames){
+                const image=frames[frame];
+                const scale=Math.min(w/image.naturalWidth,h/image.naturalHeight);
+                const dw=image.naturalWidth*scale,dh=image.naturalHeight*scale;
+                ctx.drawImage(image,(w-dw)/2,(h-dh)/2,dw,dh);
+              }else if(strip){
+                ctx.drawImage(strip,w*frame,0,w,h,0,0,w,h);
+              }
               canvas.dataset.angle=String(45*frame);
               angle.textContent=String(45*frame)+'°';
               holder.classList.add('turning');
@@ -791,14 +799,20 @@ body:has(dialog[open]){overflow:hidden}
               toggle.textContent=paused?'Girar 360°':'Pausar giro';
               toggle.setAttribute('aria-label',paused?'Iniciar rotação automática':'Pausar rotação automática');
               if(!active||!visible||document.hidden)return;
-              if(!strip){
+              if(Array.isArray(src)&&!frames&&!loading){
+                loading=true;
+                Promise.all(src.map(url=>new Promise((resolve,reject)=>{
+                  const image=new Image();
+                  image.onload=()=>resolve(image);
+                  image.onerror=reject;
+                  image.src=url;
+                }))).then(images=>{
+                  frames=images;ready=true;controls.hidden=false;sync();
+                }).catch(()=>{loading=false;});
+              }else if(!Array.isArray(src)&&!strip){
                 strip=new Image();
-                strip.onload=()=>{
-                  ready=true;
-                  controls.hidden=false;
-                  sync();
-                };
-                strip.onerror=()=>{strip=null};
+                strip.onload=()=>{ready=true;controls.hidden=false;sync();};
+                strip.onerror=()=>{strip=null;};
                 strip.src=src;
               }
               if(!ready)return;
@@ -817,7 +831,16 @@ body:has(dialog[open]){overflow:hidden}
             return play=>{active=play;sync()};
           }
           const shoeSpin=productSpin(shots[0],'.fm-rotor','./assets/direcao/turn/tenis-loop.webp',460,460,230);
-          const carSpin=productSpin(shots[2],'.fm-drive','./assets/direcao/turn/suv-loop.webp',720,405,420,1);
+          const carSpin=productSpin(shots[2],'.fm-drive',[
+            './assets/direcao/turn/suv-360/01.png',
+            './assets/direcao/turn/suv-360/02.png',
+            './assets/direcao/turn/suv-360/03.png',
+            './assets/direcao/turn/suv-360/04.png',
+            './assets/direcao/turn/suv-360/05.png',
+            './assets/direcao/turn/suv-360/06.png',
+            './assets/direcao/turn/suv-360/07.png',
+            './assets/direcao/turn/suv-360/08.png'
+          ],720,405,420,1);
           const perfumeSpin=(()=>{
             const holder=shots[1].querySelector('.fm-rotor');
             const front=holder.querySelector('img');
