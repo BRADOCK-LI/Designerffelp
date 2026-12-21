@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-qbq/wUSuGGJxZ7d2mG65xO6z4napgsgY5BMCC6N6b1o=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-drmANM4hNlWvP6cIQFdnTabeQ5sObeK5Ncxpyjki81c=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
@@ -11,7 +11,7 @@
   <meta property="og:title" content="Felpdesigner | Branding e Identidade Visual para Negócios" />
   <meta property="og:description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
   <title>Felpdesigner | Branding e Identidade Visual para Negócios</title>
-  <link rel="preload" as="image" href="./assets/elemento-projeto001-poster.webp">
+  <link rel="preload" as="image" href="./assets/elemento-projeto001-poster.webp" fetchpriority="high">
 <style>
 @font-face{font-family:'DM Mono';font-weight:400;font-display:swap;src:url('./assets/fonts/dm-mono-400.woff2') format('woff2')}
 @font-face{font-family:'DM Mono';font-weight:500;font-display:swap;src:url('./assets/fonts/dm-mono-500.woff2') format('woff2')}
@@ -372,6 +372,27 @@ body:has(dialog[open]){overflow:hidden}
   #fd-motion .shoe-control[hidden]{display:none}
   #fd-motion .shoe-control:hover{border-color:white}
 </style>
+<style>
+  /* Felpdesigner 2.0 — accessible controls and editorial project presentation. */
+  .fd-quick-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 24px;align-items:center;font:500 13px/1.4 Inter,sans-serif}
+  .fd-quick-links a,.fd-project-cta a{color:inherit;text-underline-offset:5px}
+  #fd-motion .fd-turn-controls{position:absolute;z-index:5;bottom:6px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px;background:#111e;border:1px solid #777;border-radius:30px;color:white;white-space:nowrap;max-width:100%}
+  #fd-motion .fd-turn-controls[hidden]{display:none}
+  #fd-motion .fd-turn-controls button{position:static;transform:none;width:auto;min-width:44px;min-height:44px;padding:0 9px;border:1px solid #777;background:#111;color:white;border-radius:25px;display:inline-flex;align-items:center;justify-content:center;font:500 12px/1.2 Inter,sans-serif;letter-spacing:0;cursor:pointer}
+  #fd-motion .fd-turn-angle{font:12px/1 monospace;min-width:36px;text-align:center}
+  #fd-motion .fd-turn-controls button:focus-visible,.fd-quick-links a:focus-visible,.fd-project-cta a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  #client-projects{scroll-margin-top:100px;margin:clamp(56px,8vw,112px) 0 0}
+  #client-projects h3{font-size:clamp(30px,5vw,66px);letter-spacing:-.06em;line-height:1.05;margin:8px 0 12px}
+  #client-projects>p:last-child{max-width:55ch;color:#c2c3c7}
+  #work .client-art{margin:24px 0 36px}
+  #work .client-art .fd-case-description{display:block;max-width:52ch;margin:12px 0;color:#c2c3c7;font:400 15px/1.55 Inter,sans-serif}
+  #work .client-art .fd-case-open{display:inline-block;margin-top:4px;color:inherit;font:500 12px/1.4 Inter,sans-serif;text-decoration:underline;text-underline-offset:4px}
+  .fd-project-cta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-block:1px solid #777;padding:24px 0;margin:0 0 48px}
+  .fd-project-cta p{margin:0;max-width:44ch;font-size:clamp(18px,2vw,25px)}
+  .fd-project-cta a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+  @media(max-width:760px){.fd-quick-links{gap:10px 18px}.fd-quick-links a{min-height:44px;display:inline-flex;align-items:center}#fd-motion .fm-select button{min-height:44px}#fd-motion .fd-turn-controls{gap:3px}#fd-motion .fd-turn-controls button{padding:0 6px}.fd-project-cta{align-items:flex-start}.fd-project-cta a{width:100%}}
+  @media(prefers-reduced-motion:no-preference){.fd-quick-links a,.fd-project-cta a{transition:opacity .2s ease}.fd-quick-links a:hover,.fd-project-cta a:hover{opacity:.7}}
+</style>
 </head>
 <body>
   <header class="site-header" data-header>
@@ -462,6 +483,12 @@ body:has(dialog[open]){overflow:hidden}
         <p>Do tênis à lata, o símbolo da Felpdesigner muda de contexto. Escolha um produto para ver como o movimento acompanha sua forma.</p>
       </div>
 
+      <nav class="fd-quick-links" aria-label="Atalhos do portfólio">
+        <a href="#direcao">Experiência 360° ↓</a>
+        <a href="#serie">Série autoral ↓</a>
+        <a href="#client-projects">Projetos selecionados ↓</a>
+        <a href="#start-project">Solicitar orçamento ↗</a>
+      </nav>
       <div id="direcao">
         <div class="film">
         <div id="fd-motion" role="region" aria-label="Direção de arte em movimento">
@@ -736,8 +763,19 @@ body:has(dialog[open]){overflow:hidden}
             const toggle=document.createElement('button');
             toggle.type='button';
             toggle.className='shoe-control';
-            toggle.hidden=true;
-            shot.append(toggle);
+            const controls=document.createElement("div");
+            controls.className="fd-turn-controls";
+            controls.setAttribute("role","group");
+            controls.setAttribute("aria-label","Controles de rotação em 360 graus");
+            controls.hidden=true;
+            const prev=document.createElement("button"), next=document.createElement("button");
+            for(const [button,label,symbol] of [[prev,"Vista anterior","←"],[next,"Próxima vista","→"]]){
+              button.type="button";button.setAttribute("aria-label",label);button.textContent=symbol;
+            }
+            const angle=document.createElement("span");
+            angle.className="fd-turn-angle";
+            controls.append(prev,toggle,next,angle);
+            shot.append(controls);
             const reduced=matchMedia('(prefers-reduced-motion: reduce)');
             let paused=reduced.matches, active=false, visible=!('IntersectionObserver' in window);
             let strip,ready=false,timer;
@@ -745,17 +783,19 @@ body:has(dialog[open]){overflow:hidden}
               ctx.clearRect(0,0,w,h);
               ctx.drawImage(strip,w*frame,0,w,h,0,0,w,h);
               canvas.dataset.angle=String(45*frame);
+              angle.textContent=String(45*frame)+'°';
               holder.classList.add('turning');
             }
             function sync(){
               clearInterval(timer);
               toggle.textContent=paused?'Girar 360°':'Pausar giro';
+              toggle.setAttribute('aria-label',paused?'Iniciar rotação automática':'Pausar rotação automática');
               if(!active||!visible||document.hidden)return;
               if(!strip){
                 strip=new Image();
                 strip.onload=()=>{
                   ready=true;
-                  toggle.hidden=false;
+                  controls.hidden=false;
                   sync();
                 };
                 strip.onerror=()=>{strip=null};
@@ -766,6 +806,9 @@ body:has(dialog[open]){overflow:hidden}
               if(!paused)timer=setInterval(()=>{frame=(frame+1)%8;draw()},delay);
             }
             toggle.addEventListener('click',()=>{paused=!paused;sync()});
+            const step=delta=>{if(!ready)return;paused=true;frame=(frame+delta+8)%8;sync();};
+            prev.addEventListener('click',()=>step(-1));
+            next.addEventListener('click',()=>step(1));
             reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
             document.addEventListener('visibilitychange',sync);
             if('IntersectionObserver' in window){
@@ -920,7 +963,7 @@ body:has(dialog[open]){overflow:hidden}
             }
           }
           function resize(){
-            film.classList.toggle('is-long',!calm.matches && innerHeight>=690 && !navigator.connection?.saveData);
+            film.classList.toggle('is-long',!calm.matches && innerWidth>760 && innerHeight>=690 && matchMedia('(hover:hover) and (pointer:fine)').matches && !navigator.connection?.saveData);
             if(box.scrollHeight>box.clientHeight+2)film.classList.remove('is-long');
             previous=-1;paint();
           }
@@ -1155,15 +1198,28 @@ body:has(dialog[open]){overflow:hidden}
         init();
       })();
       </script>
+    <div id="client-projects">
+      <p class="kicker">Seleção / Portfólio</p>
+      <h3>Ideias em contextos reais.</h3>
+      <p>Da identidade de um projeto musical à direção de arte de uma marca de alimentação: explore diferentes aplicações do design.</p>
+    </div>
     <div class="client-art" role="group" aria-label="Projetos selecionados">
         <a href="./assets/senador-side.webp" aria-label="Ampliar capa de Senador Side">
           <img width="1616" height="1264" src="./assets/senador-side.webp" alt="Capa preta de Senador Side com letras prateadas" loading="lazy" decoding="async">
           <strong>Senador Side</strong><small>Capa de álbum e identidade visual</small>
+          <span class="fd-case-description">Um universo visual ligado à cultura hip-hop, com tipografia metálica e contraste como elementos de expressão.</span>
+          <span class="fd-case-open">Ampliar projeto ↗</span>
         </a>
         <a href="./assets/puracai.webp" aria-label="Ampliar arte de PurAçaí">
           <img width="1400" height="1050" src="./assets/puracai.webp" alt="Copo de açaí com frutas sobre fundo roxo" loading="lazy" decoding="async">
           <strong>PurAçaí</strong><small>Direção de arte para delivery</small>
+          <span class="fd-case-description">Uma apresentação de produto que valoriza as cores do açaí, as frutas e a experiência visual do delivery.</span>
+          <span class="fd-case-open">Ampliar projeto ↗</span>
         </a>
+      </div>
+      <div class="fd-project-cta">
+        <p>Quer construir uma identidade visual para o seu negócio?</p>
+        <a href="#start-project">Escolha seu projeto e peça um orçamento ↗</a>
       </div>
     </section>
 
