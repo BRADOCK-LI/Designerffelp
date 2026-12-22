@@ -81,8 +81,9 @@
     #fd-motion i{position:absolute;pointer-events:none;opacity:0}
     .fm-shoe i{width:28%;height:5%;border:2px solid white;border-radius:50%;left:58%;top:72%;box-shadow:0 0 8px #fffa}
     .fm-glass i{inset:22% 30% 25%;background:linear-gradient(110deg,transparent 35%,#fff 49%,transparent 60%) 100% 0/350% 100%;clip-path:polygon(32% 0,68% 0,68% 28%,97% 29%,97% 99%,3% 99%,3% 29%,32% 28%)}
-    .fm-car i{width:34%;height:23%;left:26%;top:30%;background:radial-gradient(ellipse,#fff 3%,#cceaffaa 12%,transparent 52%),radial-gradient(ellipse 50% 2%,white,transparent);mix-blend-mode:screen}
-    .fm-car i+i{left:70%;width:35%}
+    /* LED bloom follows the front headlamp in each SUV view. */
+    #fd-motion .fm-drive i{visibility:hidden;translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#fff 3%,#f5fbff 14%,#cceaff9c 32%,transparent 72%);mix-blend-mode:screen}
+    #fd-motion .fm-drive.lights-running i:not([hidden]){visibility:visible}
     .fm-can i{left:48%;top:24%;width:1.6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 28% 26%,white 5%,#ffffff22 32%,#2226 56%,white 85%);box-shadow:inset 0 0 0 1px #fff9}
     @media(prefers-reduced-motion:no-preference){
       #fd-motion.fm-play img{animation:fm-show .55s ease-out}
@@ -90,14 +91,14 @@
       .fm-play .fm-shoe i{animation:fm-wave 1s .42s ease-out}
       .fm-play .fm-shoe i+i{animation-delay:.64s}
       .fm-play .fm-glass i{animation:fm-shine 2.5s ease-in-out}
-      .fm-play .fm-car i{animation:fm-light 2.4s ease-out infinite}
+      #fd-motion.fm-play .fm-drive.lights-running i:not([hidden]){animation:fm-light 2.4s ease-in-out infinite}
       .fm-play .fm-can i{animation:fm-pop 1.65s var(--delay) cubic-bezier(.22,.65,.4,1)}
     }
     @keyframes fm-show{from{opacity:.35}}
     @keyframes fm-step{0%{transform:translateY(-6%) scale(1.14)}36%{transform:translateY(1%) scale(1.03)}55%{transform:translateY(-2%) scale(1.05)}100%{transform:none}}
     @keyframes fm-wave{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(3.4)}}
     @keyframes fm-shine{0%{background-position:100% 0;opacity:0}40%,65%{opacity:.94}100%{background-position:0 0;opacity:0}}
-    @keyframes fm-light{0%,18%{opacity:0;transform:scale(.3)}27%{opacity:1;transform:scale(1.4)}45%,76%{opacity:.88;transform:scale(1)}100%{opacity:0}}
+    @keyframes fm-light{0%,100%{opacity:.22;transform:scale(.86)}35%,65%{opacity:.93;transform:scale(1.08)}}
     @keyframes fm-pop{0%{opacity:0}12%,58%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--size))}}
     @media(max-width:760px){
       #fd-motion{display:flex;flex-direction:column;gap:18px;align-items:stretch}
@@ -352,7 +353,8 @@ body:has(dialog[open]){overflow:hidden}
 </style>
 <style>
   #fd-motion.fm-play .fm-shoe :is(.fm-orbit,.fm-rotor,img,i){animation:none}
-  #fd-motion .fm-drive canvas{display:none;width:100%;height:100%;object-fit:contain}
+  #fd-motion .fm-drive canvas{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  #fd-motion .fm-drive i[hidden]{display:none}
   #fd-motion .fm-drive.turning canvas{display:block}
   #fd-motion .fm-drive.turning img{display:none}
   #fd-motion.fm-play .fm-drive.turning{animation:none}
@@ -380,6 +382,9 @@ body:has(dialog[open]){overflow:hidden}
   #fd-motion .fd-turn-controls[hidden]{display:none}
   #fd-motion .fd-turn-controls button{position:static;transform:none;width:auto;min-width:44px;min-height:44px;padding:0 9px;border:1px solid #777;background:#111;color:white;border-radius:25px;display:inline-flex;align-items:center;justify-content:center;font:500 12px/1.2 Inter,sans-serif;letter-spacing:0;cursor:pointer}
   #fd-motion .fd-turn-angle{font:12px/1 monospace;min-width:36px;text-align:center}
+  #fd-motion .fm-car .fd-turn-controls{width:max-content;max-width:calc(100% - 12px)}
+  #fd-motion .fm-car .fd-turn-controls button{flex-shrink:0}
+  @media(max-width:360px){#fd-motion .fm-car .fd-turn-controls{gap:2px;padding:3px}#fd-motion .fm-car .fd-turn-controls button{font-size:11px;padding:0 5px}#fd-motion .fm-car .fd-turn-angle{min-width:30px}}
   #fd-motion .fd-turn-controls button:focus-visible,.fd-quick-links a:focus-visible,.fd-project-cta a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
   #client-projects{scroll-margin-top:100px;margin:clamp(56px,8vw,112px) 0 0}
   #client-projects h3{font-size:clamp(30px,5vw,66px);letter-spacing:-.06em;line-height:1.05;margin:8px 0 12px}
@@ -506,7 +511,7 @@ body:has(dialog[open]){overflow:hidden}
           <div aria-live="polite">
             <figure id="fm-0" class="fm-shoe"><span class="fm-orbit"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span></span><i></i><i></i></figure>
             <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/perfume-0.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
-            <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="1080" height="1080" src="./assets/direcao/motion-car.webp" loading="lazy" decoding="async" alt="SUV branco em oito vistas de 45 graus"><i></i><i></i></span></figure>
+            <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="800" height="450" src="./assets/direcao/turn/suv-360/02.png" loading="lazy" decoding="async" alt="SUV branco em oito vistas de 45 graus"><i></i><i></i></span></figure>
             <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/can-0.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
           </div>
         </div>
@@ -778,8 +783,36 @@ body:has(dialog[open]){overflow:hidden}
             controls.append(prev,toggle,next,angle);
             shot.append(controls);
             const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-            let paused=reduced.matches, active=false, visible=!('IntersectionObserver' in window);
+            let paused=reduced.matches||navigator.connection?.saveData===true, active=false, visible=!('IntersectionObserver' in window);
             let strip,frames=null,loading=false,ready=false,timer;
+            const lamps=Array.isArray(src)?[...holder.querySelectorAll('i')]:[];
+            // Headlight centers and bloom sizes in the 800 x 450 reference views.
+            const lampViews=[
+              [[269,222,62,25],[533,222,62,25]],
+              [[409,222,78,26],[633,223,31,25]],
+              [[725,232,53,25]],
+              [],[],[],
+              [[88,230,53,25]],
+              [[191,224,36,26],[426,222,75,26]]
+            ];
+            function placeLamps(){
+              if(!lamps.length)return;
+              const bounds=holder.getBoundingClientRect();
+              const fit=Math.min(bounds.width/w,bounds.height/h);
+              if(!fit||!bounds.width||!bounds.height)return;
+              const left=(bounds.width-w*fit)/2,top=(bounds.height-h*fit)/2;
+              lamps.forEach((lamp,i)=>{
+                const pos=lampViews[frame]?.[i];
+                lamp.hidden=!pos;
+                if(!pos)return;
+                const [x,y,wide,tall]=pos;
+                lamp.style.left=(left+x/800*w*fit)+'px';
+                lamp.style.top=(top+y/450*h*fit)+'px';
+                lamp.style.width=(wide/800*w*fit)+'px';
+                lamp.style.height=(tall/450*h*fit)+'px';
+              });
+            }
+            if(lamps.length&&window.ResizeObserver)new ResizeObserver(placeLamps).observe(holder);
             function draw(){
               ctx.clearRect(0,0,w,h);
               if(frames){
@@ -793,21 +826,28 @@ body:has(dialog[open]){overflow:hidden}
               canvas.dataset.angle=String(45*frame);
               angle.textContent=String(45*frame)+'°';
               holder.classList.add('turning');
+              placeLamps();
             }
             function sync(){
               clearInterval(timer);
               toggle.textContent=paused?'Girar 360°':'Pausar giro';
               toggle.setAttribute('aria-label',paused?'Iniciar rotação automática':'Pausar rotação automática');
-              if(!active||!visible||document.hidden)return;
+              const running=active&&visible&&!document.hidden;
+              if(lamps.length)holder.classList.toggle('lights-running',running&&ready&&!reduced.matches);
+              if(!running)return;
               if(Array.isArray(src)&&!frames&&!loading){
                 loading=true;
                 Promise.all(src.map(url=>new Promise((resolve,reject)=>{
                   const image=new Image();
-                  image.onload=()=>resolve(image);
+                  image.decoding='async';
+                  image.onload=async()=>{
+                    try{if(image.decode)await image.decode()}catch{}
+                    resolve(image);
+                  };
                   image.onerror=reject;
                   image.src=url;
                 }))).then(images=>{
-                  frames=images;ready=true;controls.hidden=false;sync();
+                  loading=false;frames=images;ready=true;controls.hidden=false;sync();
                 }).catch(()=>{loading=false;});
               }else if(!Array.isArray(src)&&!strip){
                 strip=new Image();
@@ -823,7 +863,7 @@ body:has(dialog[open]){overflow:hidden}
             const step=delta=>{if(!ready)return;paused=true;frame=(frame+delta+8)%8;sync();};
             prev.addEventListener('click',()=>step(-1));
             next.addEventListener('click',()=>step(1));
-            reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
+            reduced.addEventListener('change',()=>{paused=reduced.matches||navigator.connection?.saveData===true;sync()});
             document.addEventListener('visibilitychange',sync);
             if('IntersectionObserver' in window){
               new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(shot);
@@ -840,7 +880,7 @@ body:has(dialog[open]){overflow:hidden}
             './assets/direcao/turn/suv-360/06.png',
             './assets/direcao/turn/suv-360/07.png',
             './assets/direcao/turn/suv-360/08.png'
-          ],720,405,420,1);
+          ],720,405,320,1);
           const perfumeSpin=(()=>{
             const holder=shots[1].querySelector('.fm-rotor');
             const front=holder.querySelector('img');
