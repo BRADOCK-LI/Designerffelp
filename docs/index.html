@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-drmANM4hNlWvP6cIQFdnTabeQ5sObeK5Ncxpyjki81c=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-Zz2yTDkHAw/Mb2C2mjV4XhjZ5GvewTy5X/Zeh543Qvs=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
@@ -75,7 +75,7 @@
     #fd-motion button[aria-pressed=true],#fd-motion button:hover{color:#fff;border-color:#fff}
     #fd-motion button[aria-pressed=true]:after{content:'↗';margin-left:auto}
     #fd-motion button:focus-visible{outline:2px solid white;outline-offset:3px}
-    #fd-motion figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1;isolation:isolate;background:#191919}
+    #fd-motion figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1;isolation:isolate;background:transparent}
     #fd-motion figure[hidden]{display:none}
     #fd-motion img{display:block;width:100%;height:100%;object-fit:contain}
     #fd-motion i{position:absolute;pointer-events:none;opacity:0}
@@ -83,7 +83,7 @@
     .fm-glass i{inset:22% 30% 25%;background:linear-gradient(110deg,transparent 35%,#fff 49%,transparent 60%) 100% 0/350% 100%;clip-path:polygon(32% 0,68% 0,68% 28%,97% 29%,97% 99%,3% 99%,3% 29%,32% 28%)}
     /* LED bloom follows the front headlamp in each SUV view. */
     #fd-motion .fm-drive i{visibility:hidden;translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#fff 3%,#f5fbff 14%,#cceaff9c 32%,transparent 72%);mix-blend-mode:screen}
-    #fd-motion .fm-drive.lights-running i:not([hidden]){visibility:visible}
+    #fd-motion .fm-drive.lights-running i:not([hidden]){visibility:visible;opacity:.8}
     .fm-can i{left:48%;top:24%;width:1.6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 28% 26%,white 5%,#ffffff22 32%,#2226 56%,white 85%);box-shadow:inset 0 0 0 1px #fff9}
     @media(prefers-reduced-motion:no-preference){
       #fd-motion.fm-play img{animation:fm-show .55s ease-out}
@@ -511,7 +511,7 @@ body:has(dialog[open]){overflow:hidden}
           <div aria-live="polite">
             <figure id="fm-0" class="fm-shoe"><span class="fm-orbit"><span class="fm-rotor"><img width="946" height="468" src="./assets/direcao/tenis-360.webp" loading="lazy" decoding="async" alt="Tênis branco com o símbolo Felpdesigner no calcanhar"></span></span><i></i><i></i></figure>
             <figure id="fm-1" class="fm-glass"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/perfume-0.webp" loading="lazy" decoding="async" alt="Frasco de perfume branco com o símbolo da Felpdesigner"><i></i></span></span></figure>
-            <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="800" height="450" src="./assets/direcao/turn/suv-360/02.png" loading="lazy" decoding="async" alt="SUV branco em oito vistas de 45 graus"><i></i><i></i></span></figure>
+            <figure id="fm-2" class="fm-car"><span class="fm-drive"><img width="800" height="480" src="./assets/direcao/turn/suv-360/02.png" loading="lazy" decoding="async" alt="SUV branco em oito vistas de 45 graus"><i></i><i></i></span></figure>
             <figure id="fm-3" class="fm-can"><span class="fm-orbit"><span class="fm-rotor"><img width="1024" height="1536" src="./assets/direcao/turn/can-0.webp" loading="lazy" decoding="async" alt="Lata branca com o símbolo preto da Felpdesigner"></span></span></figure>
           </div>
         </div>
@@ -520,7 +520,7 @@ body:has(dialog[open]){overflow:hidden}
         (() => {
           const box = document.getElementById('fd-motion');
           const shots = [...box.querySelectorAll('figure')];
-          const keys = [...box.querySelectorAll('button')];
+          const keys = [...box.querySelectorAll('.fm-select button')];
           for(let n=0;n<32;n++){
             const drop = document.createElement('i');
             const angle = n*2.4;
@@ -528,7 +528,7 @@ body:has(dialog[open]){overflow:hidden}
             shots[3].append(drop);
           }
           // A single liquid layer shares the start time of the selected product.
-          const liquid = (() => {
+          function createLiquid(){
             const layer=document.createElement('canvas');
             const pen=layer.getContext('2d');
             if(!pen || !CSS.supports('mix-blend-mode','difference')) return ()=>{};
@@ -660,7 +660,8 @@ body:has(dialog[open]){overflow:hidden}
               }
               frame=requestAnimationFrame(draw);
             };
-          })();
+          }
+          let liquid=()=>{};
           let observer, current=0, revision=0;
           // Align the eight views on the same cylinder and project the print
           // continuously between samples, keeping the camera and rims steady.
@@ -784,9 +785,32 @@ body:has(dialog[open]){overflow:hidden}
             shot.append(controls);
             const reduced=matchMedia('(prefers-reduced-motion: reduce)');
             let paused=reduced.matches||navigator.connection?.saveData===true, active=false, visible=!('IntersectionObserver' in window);
-            let strip,frames=null,loading=false,ready=false,timer;
+            let strip,frames=null,ready=false,timer;
+            function advance(delta){
+              do{frame=(frame+delta+8)%8}while(frames&&!frames[frame]);
+            }
+            // Reuse the poster and enable stepping as soon as two views are available.
+            function loadViews(){
+              if(frames)return;
+              frames=new Array(src.length);
+              const poster=holder.querySelector('img');
+              src.forEach(async(url,i)=>{
+                const image=poster.getAttribute('src')===url?poster:new Image();
+                image.decoding='async';
+                if(image!==poster)image.src=url;
+                else image.loading='eager';
+                try{await image.decode()}catch{if(!image.naturalWidth)return}
+                frames[i]=image;
+                if(!ready&&frames.filter(Boolean).length>=2){
+                  if(!frames[frame])frame=frames.findIndex(Boolean);
+                  ready=true;
+                  controls.hidden=false;
+                  sync();
+                }
+              });
+            }
             const lamps=Array.isArray(src)?[...holder.querySelectorAll('i')]:[];
-            // Headlight centers and bloom sizes in the 800 x 450 reference views.
+            // Headlight centers and bloom sizes in the 800 x 480 reference views.
             const lampViews=[
               [[269,222,62,25],[533,222,62,25]],
               [[409,222,78,26],[633,223,31,25]],
@@ -797,7 +821,7 @@ body:has(dialog[open]){overflow:hidden}
             ];
             function placeLamps(){
               if(!lamps.length)return;
-              const bounds=holder.getBoundingClientRect();
+              const bounds={width:holder.clientWidth,height:holder.clientHeight};
               const fit=Math.min(bounds.width/w,bounds.height/h);
               if(!fit||!bounds.width||!bounds.height)return;
               const left=(bounds.width-w*fit)/2,top=(bounds.height-h*fit)/2;
@@ -807,9 +831,9 @@ body:has(dialog[open]){overflow:hidden}
                 if(!pos)return;
                 const [x,y,wide,tall]=pos;
                 lamp.style.left=(left+x/800*w*fit)+'px';
-                lamp.style.top=(top+y/450*h*fit)+'px';
+                lamp.style.top=(top+y/480*h*fit)+'px';
                 lamp.style.width=(wide/800*w*fit)+'px';
-                lamp.style.height=(tall/450*h*fit)+'px';
+                lamp.style.height=(tall/480*h*fit)+'px';
               });
             }
             if(lamps.length&&window.ResizeObserver)new ResizeObserver(placeLamps).observe(holder);
@@ -833,23 +857,11 @@ body:has(dialog[open]){overflow:hidden}
               toggle.textContent=paused?'Girar 360°':'Pausar giro';
               toggle.setAttribute('aria-label',paused?'Iniciar rotação automática':'Pausar rotação automática');
               const running=active&&visible&&!document.hidden;
-              if(lamps.length)holder.classList.toggle('lights-running',running&&ready&&!reduced.matches);
+              if(lamps.length)holder.classList.toggle('lights-running',running&&ready);
               if(!running)return;
-              if(Array.isArray(src)&&!frames&&!loading){
-                loading=true;
-                Promise.all(src.map(url=>new Promise((resolve,reject)=>{
-                  const image=new Image();
-                  image.decoding='async';
-                  image.onload=async()=>{
-                    try{if(image.decode)await image.decode()}catch{}
-                    resolve(image);
-                  };
-                  image.onerror=reject;
-                  image.src=url;
-                }))).then(images=>{
-                  loading=false;frames=images;ready=true;controls.hidden=false;sync();
-                }).catch(()=>{loading=false;});
-              }else if(!Array.isArray(src)&&!strip){
+              if(Array.isArray(src)){
+                loadViews();
+              }else if(!strip){
                 strip=new Image();
                 strip.onload=()=>{ready=true;controls.hidden=false;sync();};
                 strip.onerror=()=>{strip=null;};
@@ -857,10 +869,10 @@ body:has(dialog[open]){overflow:hidden}
               }
               if(!ready)return;
               draw();
-              if(!paused)timer=setInterval(()=>{frame=(frame+1)%8;draw()},delay);
+              if(!paused)timer=setInterval(()=>{advance(1);draw()},delay);
             }
             toggle.addEventListener('click',()=>{paused=!paused;sync()});
-            const step=delta=>{if(!ready)return;paused=true;frame=(frame+delta+8)%8;sync();};
+            const step=delta=>{if(!ready)return;paused=true;advance(delta);sync();};
             prev.addEventListener('click',()=>step(-1));
             next.addEventListener('click',()=>step(1));
             reduced.addEventListener('change',()=>{paused=reduced.matches||navigator.connection?.saveData===true;sync()});
@@ -880,7 +892,7 @@ body:has(dialog[open]){overflow:hidden}
             './assets/direcao/turn/suv-360/06.png',
             './assets/direcao/turn/suv-360/07.png',
             './assets/direcao/turn/suv-360/08.png'
-          ],720,405,320,1);
+          ],800,480,420,1);
           const perfumeSpin=(()=>{
             const holder=shots[1].querySelector('.fm-rotor');
             const front=holder.querySelector('img');
@@ -984,13 +996,14 @@ body:has(dialog[open]){overflow:hidden}
             image.loading='eager';
             const start=()=>{
               if(request!==revision)return;
-              if(manual)liquid(index);
+
               void box.offsetWidth;
               box.classList.add('fm-play');
               if(index===0)shoeSpin(true);
               if(index===2)carSpin(true);
               if(index===3)canSpin(true);
               if(index===1)perfumeSpin(true);
+              if(manual)liquid(index);
             };
             if(index===2||image.complete)start();
             else image.addEventListener('load',start,{once:true});
@@ -1035,6 +1048,7 @@ body:has(dialog[open]){overflow:hidden}
           calm.addEventListener('change',resize);
           document.fonts?.ready.then(resize);
           resize();
+          liquid=createLiquid();
         })();
         </script>
         <div class="fd-spectrum">
