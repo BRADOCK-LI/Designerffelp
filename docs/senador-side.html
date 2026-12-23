@@ -9,12 +9,46 @@
  <meta property="og:image" content="https://bradock-li.github.io/Designerffelp/assets/senador-side.jpg"><meta property="og:image:alt" content="Capa de Senador Side com letras prateadas e bordas desgastadas">
  <meta name="twitter:card" content="summary_large_image">
  <link rel="stylesheet" href="./portfolio.css"><script src="./portfolio.js" defer></script><script defer src="./visitas.js" data-page="senador-side"></script>
+<style>
+.ss-cover{display:block;cursor:zoom-in;text-decoration:none}
+.ss-cover span,.ss-tools,.ss-tabs{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ss-cover>span{justify-content:space-between;padding:13px 0;font:13px monospace;color:#ddd}
+.ss-detail{width:min(90%,1480px);margin:0 auto 7vw}
+.ss-detail h2{margin-bottom:26px}
+.ss-tabs{gap:9px;margin-bottom:18px}
+.ss-tabs button,.ss-tools button{border:1px solid #777;border-radius:40px;background:#101010;color:white;font:500 14px Inter,sans-serif;min-height:46px;padding:0 18px;cursor:pointer}
+.ss-tabs button[aria-pressed=true],.ss-tools button:hover{background:#eee;color:#080808}
+.ss-crop{aspect-ratio:2.8;overflow:hidden;position:relative;display:block;cursor:zoom-in;background:#111}
+.ss-crop img{position:absolute;width:185%;max-width:none;left:50%;top:50%;transform:translate(-40%,-37%)}
+.ss-detail .ss-note{margin-top:20px;max-width:65ch}
+#ss-view{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#080808;color:white}
+#ss-view[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+body:has(#ss-view[open]){overflow:hidden}
+.ss-tools{padding:14px 4%;border-bottom:1px solid #444;gap:10px}
+.ss-tools input{width:min(34vw,240px);accent-color:white;min-height:38px}
+.ss-tools button{margin-left:auto}
+.ss-tools output{min-width:4ch;font:14px monospace}
+.ss-frame{overflow:auto;overscroll-behavior:contain;display:flex}
+.ss-frame img{flex:none;margin:auto;max-width:none;align-self:flex-start}
+@media(max-width:760px){.ss-crop{aspect-ratio:1.25}.ss-crop img{width:255%}.ss-tabs button,.ss-tools button{padding:0 11px;font-size:13px}.ss-tools{gap:6px;font-size:13px}.ss-detail{margin-bottom:48px}}
+</style>
+<script defer src="./senador-side.js"></script>
 </head>
  <body class="case-page"><header class="case-nav"><a href="./"><strong>FELPDESIGNER</strong></a><a href="./#client-projects">← Projetos</a></header>
  <main><section class="case-intro"><div><p class="tag">01 / Capa de álbum e identidade visual</p><h1>Senador Side</h1><p>Uma capa de hip-hop inspirada em Senador Guiomard, no Acre. O título ocupa o lugar que costuma ser reservado ao retrato do artista.</p><a class="pill" href="#conceito">Conhecer o processo ↓</a></div>
- <a href="./assets/senador-side.webp" aria-label="Ampliar arte de Senador Side"><img src="./assets/senador-side.webp" width="1616" height="1264" alt="Capa de Senador Side com letras prateadas e bordas desgastadas" fetchpriority="high"></a></section>
- <section class="spread" id="conceito"><div><p class="tag">Desafio e conceito</p><h2>Como fazer o nome soar antes do play?</h2></div><p>A composição divide o nome em duas linhas e concentra o brilho no centro. A moldura fina marca os limites da capa. Riscos e dobras cruzam essa moldura como marcas de uso em um disco que circulou de mão em mão.</p></section>
+ <a class="ss-cover" data-ss-open href="./assets/senador-side.webp" aria-label="Ampliar arte de Senador Side"><img src="./assets/senador-side.webp" width="1616" height="1264" alt="Capa de Senador Side com letras prateadas e bordas desgastadas" fetchpriority="high"><span>Ampliar capa ⤢ <span>1616 × 1264</span></span></a></section>
+ <section class="spread" id="conceito"><div><p class="tag">Senador Guiomard / Acre</p><h2>Do Acre para o mundo.</h2></div><p>O artista participa da cena hip-hop de Senador Guiomard desde 2016. Organiza batalhas de rima na cidade e foi vice-campeão estadual de slam, competição de poesia falada. Na capa, o nome da cidade ganha a escala de um retrato.</p></section>
+ <section class="spread"><div><p class="tag">Desafio e conceito</p><h2>Como fazer o nome soar antes do play?</h2></div><p>A composição divide o nome em duas linhas e concentra o brilho no centro. A moldura fina marca os limites da capa. Riscos e dobras cruzam essa moldura como marcas de uso em um disco que circulou de mão em mão.</p></section>
+ <section class="ss-detail" aria-labelledby="ss-detail-title">
+ <p class="tag">Estudo da capa / 03 recortes</p><h2 id="ss-detail-title">A arte de perto</h2>
+ <div class="ss-tabs" role="group" aria-label="Detalhe em destaque"><button aria-pressed="true">Letras</button><button aria-pressed="false">Moldura</button><button aria-pressed="false">Dobras</button></div>
+ <a class="ss-crop" data-ss-open href="./assets/senador-side.webp" aria-label="Abrir a capa completa com zoom"><img src="./assets/senador-side.webp" alt=""></a>
+ <p class="ss-note" aria-live="polite">A luz acompanha o contorno de cada letra. Por dentro, pequenos pontos de brilho dão à palavra SENADOR a textura de uma joia.</p>
+ </section>
  <section class="study" aria-label="Estudo de aplicação em vinil" style="--light:#797979;--dark:#101010"><div class="model record"><img loading="lazy" width="1616" height="1264" src="./assets/senador-side.webp" alt="Estudo de aplicação em vinil"></div></section>
  <section class="spread"><div><p class="tag">Estudo de aplicação em vinil</p><h2>Cor e tipografia</h2><div class="tones"><span style="background:#101010;color:white">#101010</span><span style="background:#797979;color:white">#797979</span><span style="background:#E0E0DD;color:black">#E0E0DD</span></div></div><p>As letras maiúsculas têm peso e pouco espaço entre elas. Na miniatura, a silhueta do título conduz a leitura. Ao ampliar, aparecem os reflexos e a textura de cada letra.</p></section>
  <section class="spread"><h2>Resultado visual</h2><p>Na simulação de uma edição em vinil, a capa mantém o título no centro. O preto da embalagem prolonga o fundo da arte, deixando a prata em primeiro plano.</p></section></main>
+ <dialog id="ss-view" aria-label="Capa de Senador Side ampliada">
+ <div class="ss-tools"><label for="ss-scale">Zoom</label><input type="range" min="1" max="4" step=".5" value="1" id="ss-scale"><output for="ss-scale">1×</output><button autofocus>Fechar ×</button></div>
+ <div class="ss-frame" tabindex="0" aria-label="Use a rolagem para explorar a capa"><img src="./assets/senador-side.webp" alt="Arte completa de Senador Side"></div></dialog>
  <footer class="case-actions"><a class="pill solid" href="./#start-project">Pedir orçamento ↗</a><a href="./puracai.html">Próximo projeto · PurAçaí →</a></footer></body></html>
