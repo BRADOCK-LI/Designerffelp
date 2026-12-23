@@ -77,3 +77,6 @@
 #depoimento a{margin:5px 12px 5px 0}
 #depoimento small{display:block;color:#ccc;margin-top:16px}
 #brief section{scroll-margin-top:90px}
+/* Keep full-width background layers inside the usable viewport on desktop. */
+#fd-motion .fm-liquid,.fd-aura{width:var(--fd-screen,100vw)}
+@media(prefers-reduced-motion:reduce){.page-transition,.model,#work .client-art .case-link img{transition:none}}

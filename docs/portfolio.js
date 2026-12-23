@@ -26,6 +26,8 @@ document.querySelectorAll('.case-link,.model').forEach(el=>{
 });
 const f=$('#brief');
 if(!f)return;
+const fitBackground=()=>document.documentElement.style.setProperty("--fd-screen",document.documentElement.clientWidth+"px");
+fitBackground();window.addEventListener("resize",fitBackground,{passive:true});
 const pages=[...f.querySelectorAll('section')],back=$('#backBrief'),next=$('#nextBrief'),send=$('#sendBrief');
 let index=0;
 function render(i,focus=true){
