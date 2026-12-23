@@ -69,3 +69,11 @@
 .page-transition.is-active{visibility:visible;clip-path:inset(0)}
 #brief[hidden]{display:none}
 @media(max-width:600px){#brief nav{justify-content:flex-start}#brief h3{font-size:26px}.options label{padding:12px}}
+.fd-sign{margin-top:28px;display:flex;gap:18px;align-items:center;color:#bbb;font:12px/1.6 'DM Mono',monospace;text-transform:uppercase}
+.fd-sign b{font:700 46px/1 'Space Grotesk',sans-serif;letter-spacing:-.13em;padding-right:6px;color:#fff}
+#depoimento{scroll-margin-top:110px;padding:28px 0;border-bottom:1px solid #555}
+#depoimento summary{cursor:pointer;font-size:clamp(18px,2vw,28px);letter-spacing:-.04em}
+#depoimento p{margin:18px 0}
+#depoimento a{margin:5px 12px 5px 0}
+#depoimento small{display:block;color:#ccc;margin-top:16px}
+#brief section{scroll-margin-top:90px}

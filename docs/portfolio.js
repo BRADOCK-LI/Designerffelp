@@ -4,7 +4,7 @@ const track=event=>(window.dataLayer ||= []).push({event,page:location.pathname}
 track('portfolio_view');
 document.addEventListener('click',e=>{
  const link=e.target.closest('a');
- if(link?.hostname==='wa.me')track(link.id==='sendBrief'?'brief_whatsapp_click':'whatsapp_click');
+ if(link?.hostname==='wa.me')track(link.closest('#depoimento')?'feedback_click':link.id==='sendBrief'?'brief_whatsapp_click':'whatsapp_click');
 });
 const motion=matchMedia('(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine)');
 const chip=document.createElement('span');
@@ -43,7 +43,7 @@ function render(i,focus=true){
   send.href='https://wa.me/5548920023095?text='+encodeURIComponent(message);
   track('brief_review');
  }else send.removeAttribute('href');
- if(focus){const heading=pages[i].querySelector('h3');heading.focus({preventScroll:true});heading.scrollIntoView({block:'center',behavior:'instant'})}
+ if(focus){const heading=pages[i].querySelector('h3');heading.focus({preventScroll:true});pages[i].scrollIntoView({block:'start',behavior:'instant'})}
 }
 back.onclick=()=>render(index-1);
 f.onsubmit=e=>{e.preventDefault();if(index<3){if(!index)track('brief_start');render(index+1)}};
