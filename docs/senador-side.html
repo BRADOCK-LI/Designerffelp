@@ -33,6 +33,26 @@ body:has(#ss-view[open]){overflow:hidden}
 @media(max-width:760px){.ss-crop{aspect-ratio:1.25}.ss-crop img{width:255%}.ss-tabs button,.ss-tools button{padding:0 11px;font-size:13px}.ss-tools{gap:6px;font-size:13px}.ss-detail{margin-bottom:48px}}
 </style>
 <script defer src="./senador-side.js"></script>
+<style>
+#wakandanos{width:min(90%,1480px);margin:auto;padding:clamp(42px,6vw,100px) 0;border-top:1px solid #444}
+#wakandanos h2{font-size:min(13vw,180px);letter-spacing:-.07em;margin:0 0 .36em;line-height:1.1}
+.wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,54px) 2vw}
+.wk-grid figure{margin:0;min-width:0}
+.wk-grid figure:first-child{grid-column:1/-1}
+.wk-grid figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:14px;font:500 clamp(14px,1.25vw,19px)/1.4 Inter,sans-serif}
+.wk-grid figcaption span{color:#bbb;font:13px monospace;white-space:nowrap}
+.wk-grid a,.wk-grid a span{display:block;position:relative}
+.wk-grid a{cursor:zoom-in}
+.wk-grid a span{pointer-events:none;background:#16131c}
+@media(max-width:700px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .wk-grid a span{transition:transform .55s cubic-bezier(.19,1,.22,1),box-shadow .5s}
+ .wk-grid a span:after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse 36% 50% at var(--wx,50%) var(--wy,50%),#defaff42,transparent 80%),linear-gradient(115deg,#50edff18,transparent 44%,#ff32d31a);box-shadow:inset 0 0 0 1px #bcfaffaa;mix-blend-mode:screen}
+ .wk-grid a[data-lit] span{transform:perspective(2100px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.012);box-shadow:-9px 10px 36px #5c42ff36,9px -3px 32px #ff38ce24;transition-duration:.24s,.45s}
+ .wk-grid a[data-lit] span:after{opacity:1}
+}
+</style>
+<script defer src="./wakandanos.js"></script>
 </head>
  <body class="case-page"><header class="case-nav"><a href="./"><strong>FELPDESIGNER</strong></a><a href="./#client-projects">← Projetos</a></header>
  <main><section class="case-intro"><div><p class="tag">01 / Capa de álbum e identidade visual</p><h1>Senador Side</h1><p>Uma capa de hip-hop inspirada em Senador Guiomard, no Acre. O título ocupa o lugar que costuma ser reservado ao retrato do artista.</p><a class="pill" href="#conceito">Conhecer o processo ↓</a></div>
@@ -47,7 +67,32 @@ body:has(#ss-view[open]){overflow:hidden}
  </section>
  <section class="study" aria-label="Estudo de aplicação em vinil" style="--light:#797979;--dark:#101010"><div class="model record"><img loading="lazy" width="1616" height="1264" src="./assets/senador-side.webp" alt="Estudo de aplicação em vinil"></div></section>
  <section class="spread"><div><p class="tag">Estudo de aplicação em vinil</p><h2>Cor e tipografia</h2><div class="tones"><span style="background:#101010;color:white">#101010</span><span style="background:#797979;color:white">#797979</span><span style="background:#E0E0DD;color:black">#E0E0DD</span></div></div><p>As letras maiúsculas têm peso e pouco espaço entre elas. Na miniatura, a silhueta do título conduz a leitura. Ao ampliar, aparecem os reflexos e a textura de cada letra.</p></section>
- <section class="spread"><h2>Resultado visual</h2><p>Na simulação de uma edição em vinil, a capa mantém o título no centro. O preto da embalagem prolonga o fundo da arte, deixando a prata em primeiro plano.</p></section></main>
+ <section class="spread"><h2>Resultado visual</h2><p>Na simulação de uma edição em vinil, a capa mantém o título no centro. O preto da embalagem prolonga o fundo da arte, deixando a prata em primeiro plano.</p></section>
+<section id="wakandanos" aria-labelledby="wk-title">
+ <p class="tag">Senador Side / Arte de capa</p>
+ <h2 id="wk-title">Wakandanos</h2>
+ <div class="wk-grid">
+  <figure>
+   <a href="./assets/wakandanos-youtube.webp" aria-label="Ampliar Wakandanos · YouTube">
+    <span><img src="./assets/wakandanos-youtube.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Dois personagens diante de uma cidade iluminada em rosa e violeta"></span>
+   </a>
+   <figcaption>Arte para YouTube <span aria-hidden="true">16:9 ↗</span></figcaption>
+  </figure>
+  <figure>
+   <a href="./assets/wakandanos-original.webp" aria-label="Ampliar Wakandanos · Antes da correção de cor">
+    <span><img src="./assets/wakandanos-original.webp" loading="lazy" decoding="async" width="2048" height="2048" alt="Ilustração quadrada antes da correção de cor"></span>
+   </a>
+   <figcaption>Antes da correção de cor <span aria-hidden="true">1:1 ↗</span></figcaption>
+  </figure>
+  <figure>
+   <a href="./assets/wakandanos-final.webp" aria-label="Ampliar Wakandanos · Capa final">
+    <span><img src="./assets/wakandanos-final.webp" loading="lazy" decoding="async" width="2048" height="2048" alt="Capa final com uma rosa luminosa e uma lança em destaque"></span>
+   </a>
+   <figcaption>Capa final <span aria-hidden="true">1:1 ↗</span></figcaption>
+  </figure>
+ </div>
+</section>
+</main>
  <dialog id="ss-view" aria-label="Capa de Senador Side ampliada">
  <div class="ss-tools"><label for="ss-scale">Zoom</label><input type="range" min="1" max="4" step=".5" value="1" id="ss-scale"><output for="ss-scale">1×</output><button autofocus>Fechar ×</button></div>
  <div class="ss-frame" tabindex="0" aria-label="Use a rolagem para explorar a capa"><img src="./assets/senador-side.webp" alt="Arte completa de Senador Side"></div></dialog>
