@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-Zz2yTDkHAw/Mb2C2mjV4XhjZ5GvewTy5X/Zeh543Qvs=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-aUVlXQ/pzFTwUyUIVzFo13UFJyyTVjXca8L7r0HhEhk=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-cgnuOyqwvBW8FcdzbJIEf59a97liNhJGLiOF4O7YsEk=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Crie uma identidade visual profissional para seu negócio com a Felpdesigner. Branding, estratégia visual e design para marcas que querem crescer." />
@@ -1011,7 +1011,20 @@ body:has(dialog[open]){overflow:hidden}
           show(0,false);
           shoeSpin(true);
           box.querySelector('.fm-select').hidden=false;
+          // Keep a manual choice through scroll anchoring and viewport changes.
+          let manualChoice=false;
+          const resumeScroll=()=>{manualChoice=false};
+          addEventListener('wheel',resumeScroll,{passive:true});
+          addEventListener('touchmove',resumeScroll,{passive:true});
+          addEventListener('pointerdown',e=>{
+            if(e.clientX>=document.documentElement.clientWidth)resumeScroll();
+          });
+          addEventListener('keydown',e=>{
+            if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].includes(e.key)
+              && !e.target.closest('button,input,textarea,select'))resumeScroll();
+          });
           keys.forEach((key,i)=>key.addEventListener('click',()=>{
+            manualChoice=true;
             observer?.disconnect();
             show(i,true,true);
           }));
@@ -1029,11 +1042,11 @@ body:has(dialog[open]){overflow:hidden}
             if(!film.classList.contains('is-long'))return;
             const rect=film.getBoundingClientRect();
             const travel=rect.height-box.offsetHeight; if(travel<=0)return;
-            if(rect.bottom<0||rect.top>innerHeight){previous=-1;return}
+            if(rect.bottom<0||rect.top>innerHeight){manualChoice=false;previous=-1;return}
             const step=Math.max(0,Math.min(3,Math.floor(4*(82-rect.top)/travel)));
             if(step!==previous){
               previous=step;
-              if(current!==step){observer?.disconnect();show(step)}
+              if(!manualChoice&&current!==step){observer?.disconnect();show(step)}
               const next=shots[step+1];
               if(next&&!navigator.connection?.saveData)next.querySelector('img').loading='eager';
             }
