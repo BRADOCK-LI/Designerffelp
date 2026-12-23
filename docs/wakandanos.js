@@ -1,6 +1,6 @@
 (() => {
  const enabled = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
- for (const link of document.querySelectorAll('#wakandanos a')) {
+ for (const link of document.querySelectorAll('.wk-grid a')) {
    let frame = 0, x, y;
    function render() {
      frame = 0;

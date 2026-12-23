@@ -34,16 +34,17 @@ body:has(#ss-view[open]){overflow:hidden}
 </style>
 <script defer src="./senador-side.js"></script>
 <style>
-#wakandanos{width:min(90%,1480px);margin:auto;padding:clamp(42px,6vw,100px) 0;border-top:1px solid #444}
-#wakandanos h2{font-size:min(13vw,180px);letter-spacing:-.07em;margin:0 0 .36em;line-height:1.1}
+:is(#wakandanos,#criminal){width:min(90%,1480px);margin:auto;padding:clamp(42px,6vw,100px) 0;border-top:1px solid #444}
+:is(#wakandanos,#criminal) h2{font-size:min(13vw,180px);letter-spacing:-.07em;margin:0 0 .36em;line-height:1.1}
 .wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,54px) 2vw}
 .wk-grid figure{margin:0;min-width:0}
-.wk-grid figure:first-child{grid-column:1/-1}
+#wakandanos .wk-grid figure:first-child{grid-column:1/-1}
 .wk-grid figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:14px;font:500 clamp(14px,1.25vw,19px)/1.4 Inter,sans-serif}
 .wk-grid figcaption span{color:#bbb;font:13px monospace;white-space:nowrap}
 .wk-grid a,.wk-grid a span{display:block;position:relative}
 .wk-grid a{cursor:zoom-in}
 .wk-grid a span{pointer-events:none;background:#16131c}
+@media(min-width:701px){#criminal .wk-grid{grid-template-columns:minmax(0,16fr) minmax(0,9fr)}}
 @media(max-width:700px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .wk-grid a span{transition:transform .55s cubic-bezier(.19,1,.22,1),box-shadow .5s}
@@ -52,7 +53,7 @@ body:has(#ss-view[open]){overflow:hidden}
  .wk-grid a[data-lit] span:after{opacity:1}
 }
 </style>
-<script defer src="./wakandanos.js"></script>
+<script defer src="./wakandanos.js?v=2"></script>
 </head>
  <body class="case-page"><header class="case-nav"><a href="./"><strong>FELPDESIGNER</strong></a><a href="./#client-projects">← Projetos</a></header>
  <main><section class="case-intro"><div><p class="tag">01 / Capa de álbum e identidade visual</p><h1>Senador Side</h1><p>Uma capa de hip-hop inspirada em Senador Guiomard, no Acre. O título ocupa o lugar que costuma ser reservado ao retrato do artista.</p><a class="pill" href="#conceito">Conhecer o processo ↓</a></div>
@@ -89,6 +90,25 @@ body:has(#ss-view[open]){overflow:hidden}
     <span><img src="./assets/wakandanos-final.webp" loading="lazy" decoding="async" width="2048" height="2048" alt="Capa final com uma rosa luminosa e uma lança em destaque"></span>
    </a>
    <figcaption>Capa final <span aria-hidden="true">1:1 ↗</span></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="criminal" aria-labelledby="criminal-title">
+ <p class="tag">Senador Side / Arte de capa</p>
+ <h2 id="criminal-title">Criminal</h2>
+ <div class="wk-grid">
+  <figure>
+   <a href="./assets/criminal-horizontal.webp" aria-label="Ampliar Criminal · Arte horizontal">
+    <span><img src="./assets/criminal-horizontal.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Três personagens diante de um carro-forte amarelo com o título Criminal, em uma avenida cercada de prédios."></span>
+   </a>
+   <figcaption>Arte horizontal <span aria-hidden="true">16:9 ↗</span></figcaption>
+  </figure>
+  <figure>
+   <a href="./assets/criminal-spotify.webp" aria-label="Ampliar Criminal · Capa do Spotify">
+    <span><img src="./assets/criminal-spotify.webp" loading="lazy" decoding="async" width="2048" height="2048" alt="Capa quadrada de Criminal com uma maleta de dinheiro em primeiro plano e uma explosão ao fundo."></span>
+   </a>
+   <figcaption>Capa do Spotify <span aria-hidden="true">1:1 ↗</span></figcaption>
   </figure>
  </div>
 </section>
