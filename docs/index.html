@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-lPFvG1M6neMyfHZFAYH6j98VZ/gBp8xw2UBxTMriAPY=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-3slf3GusZYi73YCjctszEL4MMBMCURET1Bkjzfn8BgY=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-3hWvG2lh7O45LlP/2JDc4DNKGEGysUqkTMSQ1DR1kXM=' 'sha256-lPFvG1M6neMyfHZFAYH6j98VZ/gBp8xw2UBxTMriAPY=' 'sha256-lyU98Fc+dT9kZly4bbemLcBnG9+9LgfitYck3oMkdic=' 'sha256-J6AtmDZDQxdRqTnb9GRpIsOiNBZ0o1nnuQcbAm7lLYg=' 'sha256-y4EICt9Fk8xpu3kRrKKrLHUEKIw+mHdzvTWpnav6XQc=' 'sha256-xY8NQ/JIUTB7Kee4eO8cMKQkv6Dy4K68/p2cgKDfkVY=' 'sha256-13cO/9IX+SJx8Au9lb7L9Bz89+aRlVSMKg1uIV0je68=' 'sha256-3slf3GusZYi73YCjctszEL4MMBMCURET1Bkjzfn8BgY=' 'sha256-inMZTzg5V+aGBs0xulBC/6qWFqVHwJ1WB12TlAD5WQs=' 'sha256-ZYLU3XJT344wHdDRErO6TGlKSKVdyCnRRJohMLo20SU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'">
   <!-- Recalculate CSP hashes when changing inline scripts. -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Portfólio de Felipe Araújo, designer gráfico em Florianópolis. Explore identidades visuais, capas de álbum e motion design e solicite um orçamento." />
@@ -404,7 +404,25 @@ body:has(dialog[open]){overflow:hidden}
  <meta property="og:site_name" content="Felpdesigner">
  <meta property="og:image" content="https://bradock-li.github.io/Designerffelp/assets/elemento-projeto001-poster.jpg"><meta property="og:image:alt" content="Símbolo da Felpdesigner em preto e branco">
  <meta name="twitter:card" content="summary_large_image">
- <link rel="stylesheet" href="./portfolio.css?v=4"><script src="./portfolio.js?v=3" defer></script></head>
+ <link rel="stylesheet" href="./portfolio.css?v=4"><script src="./portfolio.js?v=3" defer></script><style>
+#depoimentos{background:#080808;color:white;padding:clamp(42px,6vw,94px) 0;margin:5vw auto 2rem;border-block:1px solid #393939}
+#depoimentos .fd-qhead,#depoimentos .fd-controls,#depoimentos figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#depoimentos .fd-qhead{position:static;padding:0;min-height:0;height:auto;width:auto;background:none}
+#depoimentos h2{font:600 clamp(23px,3vw,46px)/1.08 Arial,sans-serif;color:white;letter-spacing:-.045em;margin:0}
+#depoimentos small{font:500 14px/1.4 Arial,sans-serif;color:#eee;border:1px solid #777;border-radius:20px;padding:7px 14px}
+#depoimentos .fd-quotes{display:grid;margin:clamp(34px,5vw,78px) 0 32px}
+#depoimentos figure{grid-area:1/1;margin:0;opacity:1;transition:opacity .45s ease}
+#depoimentos figure[aria-hidden=true]{opacity:0;pointer-events:none;user-select:none}
+#depoimentos figcaption{font:600 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#ccc}
+#depoimentos blockquote{font:500 clamp(24px,3.55vw,58px)/1.14 Arial,sans-serif;letter-spacing:-.04em;margin:22px 0 0;max-width:36ch;text-wrap:pretty}
+#depoimentos .fd-controls{justify-content:flex-end;border-top:1px solid #444;padding-top:20px;gap:8px}
+#depoimentos output{margin-right:auto;font:14px monospace;color:#ddd}
+#depoimentos button{border:1px solid #777;border-radius:30px;background:transparent;color:#fff;cursor:pointer;height:46px;min-width:46px;font:22px Arial;padding:0}
+#depoimentos button:nth-of-type(2){width:94px;font-size:14px}
+#depoimentos button:is(:hover,:focus-visible){color:black;background:white}
+@media(prefers-reduced-motion:reduce){#depoimentos figure{transition:none}}
+</style>
+</head>
 <body>
   <header class="site-header" data-header>
     <a class="brand-lockup" href="#top" aria-label="Felpdesigner — início">
@@ -1401,6 +1419,49 @@ body:has(dialog[open]){overflow:hidden}
         <p>Na Felpdesigner, uso o preto e o branco para testar o que sustenta uma marca. Se o símbolo funciona em uma cor só, posso explorar como ele se comporta em movimento.</p><p><a class="pill" href="#start-project">Consultar disponibilidade ↗</a></p>
       </div>
     </section>
+    <section id="depoimentos" class="section-shell" aria-roledescription="carrossel" aria-labelledby="fd-quote-title">
+  <div class="fd-qhead"><h2 id="fd-quote-title">Depoimentos demonstrativos</h2><small>Exemplos fictícios para ilustrar o formato</small></div>
+  <div class="fd-quotes">
+    <figure aria-hidden="false"><figcaption>Identidade visual<span aria-label="5 estrelas ilustrativas">★★★★★</span></figcaption><blockquote>“A Felpdesigner conseguiu traduzir exatamente o que eu imaginava para minha marca. Cada detalhe transmite profissionalismo e personalidade.”</blockquote></figure>
+    <figure aria-hidden="true"><figcaption>Social Media<span aria-label="5 estrelas ilustrativas">★★★★★</span></figcaption><blockquote>“Meu Instagram ganhou uma identidade muito mais consistente. Hoje tenho orgulho de apresentar o perfil da minha empresa aos clientes.”</blockquote></figure>
+    <figure aria-hidden="true"><figcaption>Direção de arte<span aria-label="5 estrelas ilustrativas">★★★★★</span></figcaption><blockquote>“O Felipe conseguiu transformar a essência do meu projeto musical em uma identidade visual que representa minha história. Superou minhas expectativas.”</blockquote></figure>
+    <figure aria-hidden="true"><figcaption>Branding<span aria-label="5 estrelas ilustrativas">★★★★★</span></figcaption><blockquote>“Desde a primeira conversa, percebi o cuidado em entender meu negócio. O resultado foi uma marca original, moderna e cheia de significado.”</blockquote></figure>
+  </div>
+  <div class="fd-controls"><output aria-live="off">01 / 04</output>
+    <button type="button" aria-label="Depoimento anterior">←</button>
+    <button type="button">Pausar</button>
+    <button type="button" aria-label="Próximo depoimento">→</button>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('depoimentos');
+  const slides = [...root.querySelectorAll('figure')];
+  const [prev, toggle, next] = root.querySelectorAll('button');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, playing = !motion.matches, visible = false, timer;
+  function show(step) {
+    current = (current + step + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== current)));
+    root.querySelector('output').textContent = '0' + (current + 1) + ' / 04';
+  }
+  function sync() {
+    clearInterval(timer);
+    toggle.textContent = playing ? 'Pausar' : 'Reproduzir';
+    root.querySelector('.fd-quotes').setAttribute('aria-live', playing ? 'off' : 'polite');
+    if (visible && playing && !document.hidden) timer = setInterval(() => show(1), 10000);
+  }
+  function stop() { playing = false; sync(); }
+  prev.onclick = () => { stop(); show(-1); };
+  next.onclick = () => { stop(); show(1); };
+  toggle.onclick = () => { playing = !playing; sync(); };
+  root.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && !root.contains(e.relatedTarget)) stop(); });
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', stop);
+  sync();
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(root);
+})();
+</script>
     <details id="depoimento" class="section-shell">
 <summary>Já trabalhamos juntos? Conte como foi.</summary>
 <p>O que você precisava resolver? O que mudou depois da entrega? Conte com suas palavras e escolha se o relato fica entre nós ou pode aparecer no portfólio.</p>
